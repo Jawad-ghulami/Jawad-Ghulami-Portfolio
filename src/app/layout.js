@@ -2,6 +2,7 @@ import { Newsreader, Geist, Geist_Mono } from "next/font/google";
 import Link from "next/link";
 import "./globals.css";
 import { ContactProvider } from "@/components/layout/ContactModal";
+import Footer from "@/components/layout/Footer";
 import Navbar from "@/components/layout/Navbar";
 import { site } from "@/data/site";
 
@@ -144,6 +145,7 @@ export default function RootLayout({ children }) {
           </noscript>
 
           {children}
+          <Footer />
         </ContactProvider>
       </body>
     </html>

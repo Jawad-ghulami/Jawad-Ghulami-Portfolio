@@ -15,6 +15,11 @@ export const site = {
     process.env.NEXT_PUBLIC_SITE_URL ||
     "https://jawad-ghulami-portfolio.vercel.app",
   email: "jawad.gh1@outlook.com",
+  // Phone and WhatsApp share one number. whatsapp is digits only, as wa.me
+  // requires (country code, no "+" or spaces).
+  phone: "+93729784504",
+  phoneDisplay: "+93 72 978 4504",
+  whatsapp: "93729784504",
   locale: "en_NZ",
   /*
    * Where the contact form posts its JSON ({ name, email, subject,
@@ -28,7 +33,7 @@ export const site = {
     "Portfolio of Jawad Ghulami, a full-stack web developer building responsive websites with React, Next.js and Tailwind CSS, and developing backend skills.",
   links: {
     github: "https://github.com/jawad283",
-    linkedin: "", // add your LinkedIn URL when you have it
+    linkedin: "", // paste your LinkedIn profile URL here, e.g. "https://www.linkedin.com/in/your-name"
     resume: "", // e.g. "/jawad-ghulami-resume.pdf" once the file is in /public
   },
   nav: [
@@ -39,3 +44,9 @@ export const site = {
     { label: "Contact", href: "/#contact", id: "contact" },
   ],
 };
+
+/** wa.me link that opens a WhatsApp chat with Jawad, optionally pre-filled. */
+export function whatsappHref(text = "") {
+  const base = `https://wa.me/${site.whatsapp}`;
+  return text ? `${base}?text=${encodeURIComponent(text)}` : base;
+}

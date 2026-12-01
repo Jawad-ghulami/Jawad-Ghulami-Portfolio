@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { Check, Loader2, Mail } from "lucide-react";
+import { Check, Loader2, Mail, MessageCircle, Phone } from "lucide-react";
 import Button from "@/components/ui/Button";
-import { site } from "@/data/site";
+import { site, whatsappHref } from "@/data/site";
 import { cn } from "@/lib/utils";
 
 /*
@@ -32,6 +32,14 @@ import { cn } from "@/lib/utils";
  *   onSent     called once after a successful send
  *   onClose    closes the modal
  *   titleId    id for the form heading (the dialog's aria-labelledby)
+ *   variant    "modal" (default) shows its own heading; "inline" is used
+ *              inside the Contact section, which already has a heading,
+ *              so the form shows no heading and no Close button.
+ *
+ * WhatsApp: "Send on WhatsApp" opens a chat with the number in
+ * data/site.js with the typed name, subject and message pre-filled. It
+ * needs a name and a message; nothing is sent until the visitor presses
+ * send in WhatsApp, and the form does not report it as sent.
  */
 
 const LIMITS = { name: 100, email: 254, subject: 150, message: 2000 };
@@ -84,7 +92,7 @@ function Field({
 
   const control = cn(
     "type-body w-full rounded-[2px] border bg-white px-4 text-ink transition-[border-color,box-shadow] duration-200 placeholder:text-soft",
-    "focus:border-accent focus:shadow-[0_0_0_3px_rgba(168,68,42,0.12)]",
+    "focus:border-accent focus:shadow-[0_0_0_3px_rgba(29,107,102,0.14)]",
     error ? "border-accent" : "border-ink/20 can-hover:border-ink/40",
     multiline ? "min-h-36 resize-y py-3" : "h-12"
   );
@@ -139,7 +147,9 @@ export default function ContactForm({
   onSent,
   onClose,
   titleId = "contact-form-title",
+  variant = "modal",
 }) {
+  const inline = variant === "inline";
   const uid = useId();
   const [values, setValues] = useState(
     () => draftRef?.current ?? { name: "", email: "", subject: "", message: "" }
@@ -267,6 +277,29 @@ export default function ContactForm({
     }
   }
 
+  function handleWhatsApp() {
+    const found = validate(values);
+    const problems = {};
+    if (found.name) problems.name = found.name;
+    if (found.message) problems.message = found.message;
+    if (problems.name || problems.message) {
+      setErrors((current) => ({ ...current, ...problems }));
+      setTouched((current) => ({ ...current, name: true, message: true }));
+      (problems.name ? refs.name : refs.message).current?.focus();
+      return;
+    }
+    const subject = values.subject.trim();
+    const text = [
+      `Hi Jawad, I'm ${values.name.trim()}.`,
+      subject ? `Subject: ${subject}` : null,
+      "",
+      values.message.trim(),
+    ]
+      .filter((line) => line !== null)
+      .join("\n");
+    window.open(whatsappHref(text), "_blank", "noopener,noreferrer");
+  }
+
   /* ---------------------------- Sent ---------------------------- */
 
   if (status === "sent") {
@@ -283,16 +316,20 @@ export default function ContactForm({
           <Check className="size-6" strokeWidth={1.5} />
         </span>
         <div className="flex flex-col gap-3">
-          <h2 id={titleId} className="type-display-m text-ink">
-            Message sent
-          </h2>
+          {inline ? (
+            <h3 className="type-display-m text-ink">Message sent</h3>
+          ) : (
+            <h2 id={titleId} className="type-display-m text-ink">
+              Message sent
+            </h2>
+          )}
           <p role="status" className="type-body max-w-[44ch] text-graphite">
             Thank you{sentTo.name ? `, ${sentTo.name.split(" ")[0]}` : ""}. I
             will reply to {sentTo.email}.
           </p>
         </div>
         <div className="flex flex-wrap gap-3">
-          <Button onClick={onClose}>Close</Button>
+          {inline ? null : <Button onClick={onClose}>Close</Button>}
           <Button variant="secondary" onClick={() => setStatus("idle")}>
             Send another message
           </Button>
@@ -307,6 +344,7 @@ export default function ContactForm({
 
   return (
     <form noValidate onSubmit={handleSubmit} className="flex flex-col gap-6">
+      {inline ? null : (
       <header className="flex flex-col gap-3">
         <p className="type-note flex items-center gap-3 text-mute">
           <span aria-hidden="true" className="flex gap-0.5">
@@ -322,6 +360,7 @@ export default function ContactForm({
           Tell me what you need. I read every message and reply by email.
         </p>
       </header>
+      )}
 
       <div className="grid gap-5 sm:grid-cols-2">
         <Field
@@ -421,20 +460,39 @@ export default function ContactForm({
         </div>
       ) : null}
 
-      <div className="flex flex-wrap items-center justify-between gap-4">
+      <div className="flex flex-wrap items-center gap-3">
         <Button type="submit" icon="right" disabled={sending}>
           {sending ? "Sending" : "Send message"}
         </Button>
-        <p className="type-note text-mute">
-          Or write to{" "}
-          <a
-            href={`mailto:${site.email}`}
-            className="text-ink underline decoration-ink/30 underline-offset-4 can-hover:decoration-ink"
-          >
-            {site.email}
-          </a>
-        </p>
+        <Button
+          type="button"
+          variant="secondary"
+          onClick={handleWhatsApp}
+        >
+          <span className="inline-flex items-center gap-2">
+            <MessageCircle aria-hidden="true" className="size-4" strokeWidth={1.5} />
+            Send on WhatsApp
+          </span>
+          <span className="sr-only"> (opens WhatsApp in a new tab)</span>
+        </Button>
       </div>
+
+      <p className="type-note flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-rule pt-5 text-mute">
+        <a
+          href={`mailto:${site.email}`}
+          className="inline-flex items-center gap-2 text-ink underline decoration-ink/30 underline-offset-4 can-hover:decoration-ink"
+        >
+          <Mail aria-hidden="true" className="size-3.5" />
+          {site.email}
+        </a>
+        <a
+          href={`tel:${site.phone}`}
+          className="inline-flex items-center gap-2 text-ink underline decoration-ink/30 underline-offset-4 can-hover:decoration-ink"
+        >
+          <Phone aria-hidden="true" className="size-3.5" />
+          {site.phoneDisplay}
+        </a>
+      </p>
     </form>
   );
 }

@@ -24,17 +24,17 @@
   --breakpoint-2xl: 1536px;
 
   /*
-   * Palette: warm ivory, charcoal and a restrained terracotta. Neutrals
+   * Palette: warm ivory, charcoal and a restrained deep teal. Neutrals
    * are about 85-90% of the page; accents are small details only.
    *   paper / stone  page background and a warm-grey card surface
    *   ink            headings and primary text, 15.6:1 on paper
    *   graphite       body text, 8.8:1
    *   mute           secondary text, 5.7:1 (AA for small text)
    *   soft           4.3:1 on paper: large or decorative text only
-   *   accent         terracotta, 5.4:1 on paper and 6:1 behind white text,
+   *   accent         deep teal, 5.4:1 on paper and 6:1 behind white text,
    *                  so it is safe as text, links and button fill
-   *   accent-soft    lighter terracotta for DARK surfaces only
-   *   accent-tint    very pale terracotta wash
+   *   accent-soft    lighter deep teal for DARK surfaces only
+   *   accent-tint    very pale deep teal wash
    *   sage           3:1 on paper: shapes, borders, icons, never small text
    *   sage-deep      5.8:1 on paper: use when sage must carry text
    *   sand           amber highlight, very occasional; shapes only
@@ -49,9 +49,9 @@
   --color-soft: #7a7369;
   --color-rule: #e3dcce;
   --color-footer: #1b1815;
-  --color-accent: #a8442a;
-  --color-accent-soft: #e8957a;
-  --color-accent-tint: #f4e1d8;
+  --color-accent: #1d6b66;
+  --color-accent-soft: #6cc0b6;
+  --color-accent-tint: #dcebe7;
   --color-sage: #7f9279;
   --color-sage-deep: #4f6549;
   --color-sage-tint: #e3eadd;
@@ -772,7 +772,7 @@
   }
 }
 
-/* Portrait: clip-path wipe, image settle, terracotta edge halo */
+/* Portrait: clip-path wipe, image settle, deep teal edge halo */
 [data-about-frame] {
   clip-path: inset(0 0 0 0);
 }
@@ -964,7 +964,7 @@
 /* ------------------------------------------------------------------ */
 /* Hero background glow                                                */
 /*                                                                     */
-/* A static, decorative wash: a soft sand glow and a faint terracotta haze, */
+/* A static, decorative wash: a soft sand glow and a faint deep teal haze, */
 /* behind the hero stack. No animation, so nothing to reduce or pause.  */
 /* Rendered as an aria-hidden element in Hero.js.                       */
 /* ------------------------------------------------------------------ */
