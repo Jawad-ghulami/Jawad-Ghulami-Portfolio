@@ -36,10 +36,8 @@ import { cn } from "@/lib/utils";
  *              inside the Contact section, which already has a heading,
  *              so the form shows no heading and no Close button.
  *
- * WhatsApp: "Send on WhatsApp" opens a chat with the number in
- * data/site.js with the typed name, subject and message pre-filled. It
- * needs a name and a message; nothing is sent until the visitor presses
- * send in WhatsApp, and the form does not report it as sent.
+ * WhatsApp: "Chat on WhatsApp" is a plain link that opens a chat with the
+ * number in data/site.js. It does not send or pre-fill anything.
  */
 
 const LIMITS = { name: 100, email: 254, subject: 150, message: 2000 };
@@ -277,29 +275,6 @@ export default function ContactForm({
     }
   }
 
-  function handleWhatsApp() {
-    const found = validate(values);
-    const problems = {};
-    if (found.name) problems.name = found.name;
-    if (found.message) problems.message = found.message;
-    if (problems.name || problems.message) {
-      setErrors((current) => ({ ...current, ...problems }));
-      setTouched((current) => ({ ...current, name: true, message: true }));
-      (problems.name ? refs.name : refs.message).current?.focus();
-      return;
-    }
-    const subject = values.subject.trim();
-    const text = [
-      `Hi Jawad, I'm ${values.name.trim()}.`,
-      subject ? `Subject: ${subject}` : null,
-      "",
-      values.message.trim(),
-    ]
-      .filter((line) => line !== null)
-      .join("\n");
-    window.open(whatsappHref(text), "_blank", "noopener,noreferrer");
-  }
-
   /* ---------------------------- Sent ---------------------------- */
 
   if (status === "sent") {
@@ -465,13 +440,13 @@ export default function ContactForm({
           {sending ? "Sending" : "Send message"}
         </Button>
         <Button
-          type="button"
+          href={whatsappHref()}
+          external
           variant="secondary"
-          onClick={handleWhatsApp}
         >
           <span className="inline-flex items-center gap-2">
             <MessageCircle aria-hidden="true" className="size-4" strokeWidth={1.5} />
-            Send on WhatsApp
+            Chat on WhatsApp
           </span>
           <span className="sr-only"> (opens WhatsApp in a new tab)</span>
         </Button>

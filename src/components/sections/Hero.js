@@ -85,9 +85,9 @@ function RotatingWord({ words, active, reduce }) {
 function HeroGuides() {
   const lines = [
     "left-0",
-    "left-1/4 hidden md:block",
-    "left-2/4 hidden md:block",
-    "left-3/4 hidden md:block",
+    "left-1/4",
+    "left-2/4",
+    "left-3/4",
     "right-0",
   ];
 

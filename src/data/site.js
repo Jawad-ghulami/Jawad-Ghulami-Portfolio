@@ -33,7 +33,7 @@ export const site = {
     "Portfolio of Jawad Ghulami, a full-stack web developer building responsive websites with React, Next.js and Tailwind CSS, and developing backend skills.",
   links: {
     github: "https://github.com/jawad283",
-    linkedin: "", // paste your LinkedIn profile URL here, e.g. "https://www.linkedin.com/in/your-name"
+    linkedin: "https://www.linkedin.com/in/jawad-ghulami",
     resume: "", // e.g. "/jawad-ghulami-resume.pdf" once the file is in /public
   },
   nav: [

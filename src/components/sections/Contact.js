@@ -85,7 +85,7 @@ export default function Contact() {
                 icon={<MessageCircle aria-hidden="true" className="size-4" strokeWidth={1.5} />}
                 label="WhatsApp"
                 detail="Chat on WhatsApp"
-                href={whatsappHref("Hi Jawad, I found your portfolio and would like to talk about a project.")}
+                href={whatsappHref()}
                 external
               />
               {site.links.linkedin ? (
