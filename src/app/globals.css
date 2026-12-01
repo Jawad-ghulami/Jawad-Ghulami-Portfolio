@@ -77,6 +77,18 @@
   }
 }
 
+/*
+ * Phones (below 810px): the main page background is plain white. The
+ * desktop background is the warm ivory, so the two were identical before.
+ * Sections that use the slightly darker "stone" tone keep it for rhythm.
+ * Unlayered, so it overrides the theme value above.
+ */
+@media (max-width: 809px) {
+  :root {
+    --color-paper: #ffffff;
+  }
+}
+
 /* Font variables are created by next/font in layout.js */
 @theme inline {
   --font-display: var(--font-newsreader), Georgia, "Times New Roman", serif;
