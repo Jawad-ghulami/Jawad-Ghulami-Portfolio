@@ -66,9 +66,9 @@ function Items() {
         aria-hidden="true"
         className={`size-2 shrink-0 ${
           index % 4 === 0
-            ? "bg-proof"
+            ? "bg-accent"
             : index % 4 === 2
-              ? "bg-coral"
+              ? "bg-sage"
               : "bg-ink/25"
         }`}
       />

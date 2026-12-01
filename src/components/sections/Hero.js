@@ -5,6 +5,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { Download, Pause, Play } from "lucide-react";
 import AnimatedText from "@/components/ui/AnimatedText";
 import Button from "@/components/ui/Button";
+import ContactTrigger from "@/components/ui/ContactTrigger";
 import HeroStack from "@/components/ui/HeroStack";
 import { Reveal } from "@/components/ui/Reveal";
 import { site } from "@/data/site";
@@ -45,7 +46,7 @@ function RotatingWord({ words, active, reduce }) {
   return (
     <span
       aria-hidden="true"
-      className="relative -my-[0.1em] inline-grid overflow-hidden py-[0.1em] align-bottom text-proof"
+      className="relative -my-[0.1em] inline-grid overflow-hidden py-[0.1em] align-bottom text-accent"
     >
       {words.map((word, index) => {
         const state =
@@ -147,7 +148,7 @@ export default function Hero() {
     <section
       id="home"
       aria-labelledby="home-title"
-      className="relative isolate pt-28 pb-20 md:pt-36 md:pb-24 xl:flex xl:min-h-dvh xl:items-center xl:pt-32"
+      className="relative isolate pt-24 pb-14 md:pt-32 md:pb-16 xl:flex xl:min-h-[min(100dvh,820px)] xl:items-center xl:pt-28 xl:pb-16"
     >
       <div
         aria-hidden="true"
@@ -155,7 +156,7 @@ export default function Hero() {
       />
       <HeroGuides />
 
-      <div className="container-page relative grid gap-14 md:gap-16 xl:grid-cols-12 xl:gap-x-8">
+      <div className="container-page relative grid gap-10 md:gap-12 xl:grid-cols-12 xl:gap-x-8">
         {/* Text: columns 1-8 */}
         <div className="relative z-10 flex min-w-0 flex-col gap-8 md:gap-10 xl:col-span-8 xl:col-start-1 xl:row-start-1">
           <h1 id="home-title" className="flex flex-col gap-6 md:gap-8">
@@ -166,8 +167,8 @@ export default function Hero() {
               className="type-note flex flex-wrap items-center gap-x-3 gap-y-1"
             >
               <span aria-hidden="true" className="flex gap-0.5">
-                <span className="size-1.5 bg-proof" />
-                <span className="size-1.5 bg-coral" />
+                <span className="size-1.5 bg-accent" />
+                <span className="size-1.5 bg-sage" />
               </span>
               <span className="text-ink">Jawad Ghulami</span>
               <span aria-hidden="true" className="text-mute">
@@ -244,15 +245,13 @@ export default function Hero() {
               <Button href="#work" icon>
                 View My Work
               </Button>
-              <Button href="#contact" variant="secondary">
-                Contact Me
-              </Button>
+              <ContactTrigger variant="secondary">Contact Me</ContactTrigger>
             </div>
             {site.links.resume ? (
               <a
                 href={site.links.resume}
                 download
-                className="type-ui inline-flex items-center gap-2 text-proof underline decoration-proof/30 underline-offset-4 transition-colors can-hover:decoration-proof"
+                className="type-ui inline-flex items-center gap-2 text-accent underline decoration-accent/30 underline-offset-4 transition-colors can-hover:decoration-accent"
               >
                 <Download aria-hidden="true" className="size-4" />
                 Download résumé

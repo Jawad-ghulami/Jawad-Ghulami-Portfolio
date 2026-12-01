@@ -25,7 +25,7 @@ import { site } from "@/data/site";
  * whole, so it is spelled out in full.
  */
 
-const NAV_CLEARANCE = "calc(72px + clamp(3rem, 1.5rem + 5vw, 7rem))";
+const NAV_CLEARANCE = "calc(72px + clamp(2rem, 1rem + 3.5vw, 4.5rem))";
 
 const heading = "Selected Projects";
 
@@ -61,13 +61,13 @@ export default function ProjectsPage() {
     <main id="main-content" tabIndex={-1} className="outline-none">
       <section
         aria-labelledby="projects-page-title"
-        className="container-page flex flex-col gap-16 pb-20 md:gap-20 md:pb-28 xl:pb-32"
+        className="container-page flex flex-col gap-12 pb-16 md:gap-14 md:pb-20 xl:pb-24"
         style={{ paddingTop: NAV_CLEARANCE }}
       >
-        <div className="flex flex-col gap-10 md:gap-12">
+        <div className="flex flex-col gap-8 md:gap-10">
           <Link
             href="/"
-            className="type-ui group inline-flex items-center gap-2 self-start text-ink underline decoration-ink/30 underline-offset-4 transition-colors can-hover:decoration-ink"
+            className="type-ui group inline-flex items-center gap-2 self-start text-accent underline decoration-accent/30 underline-offset-4 transition-colors can-hover:decoration-accent"
           >
             <ArrowLeft
               aria-hidden="true"
@@ -81,7 +81,7 @@ export default function ProjectsPage() {
           </SectionHeading>
         </div>
 
-        <div className="flex flex-col gap-24 md:gap-32 xl:gap-40">
+        <div className="flex flex-col gap-16 md:gap-20 xl:gap-24">
           {projects.map((project, index) => (
             <ProjectPlate
               key={project.slug}

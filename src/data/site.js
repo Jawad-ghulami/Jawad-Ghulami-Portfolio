@@ -16,6 +16,14 @@ export const site = {
     "https://jawad-ghulami-portfolio.vercel.app",
   email: "jawad.gh1@outlook.com",
   locale: "en_NZ",
+  /*
+   * Where the contact form posts its JSON ({ name, email, subject,
+   * message }). Set NEXT_PUBLIC_CONTACT_ENDPOINT in .env.local (or in your
+   * host's environment settings) to the URL of a route or service that
+   * sends the email. While it is empty the form does NOT pretend to send:
+   * it tells the visitor and offers a pre-filled email instead.
+   */
+  contactEndpoint: process.env.NEXT_PUBLIC_CONTACT_ENDPOINT || "",
   description:
     "Portfolio of Jawad Ghulami, a full-stack web developer building responsive websites with React, Next.js and Tailwind CSS, and developing backend skills.",
   links: {

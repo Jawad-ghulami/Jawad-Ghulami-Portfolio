@@ -28,7 +28,7 @@ function ApexDesktop() {
         <span className="h-[4.6cqw] w-[78%] bg-ink" />
         <span className="mt-[1.4cqw] h-[0.9cqw] w-[88%] bg-ink/20" />
         <span className="h-[0.9cqw] w-[66%] bg-ink/20" />
-        <span className="mt-[2cqw] h-[3.4cqw] w-[30%] bg-proof" />
+        <span className="mt-[2cqw] h-[3.4cqw] w-[30%] bg-accent" />
       </div>
 
       <div className="absolute top-[22%] right-[4cqw] flex w-[34cqw] flex-col gap-[1.8cqw] border border-ink/15 bg-white p-[2.6cqw]">
@@ -38,7 +38,7 @@ function ApexDesktop() {
         <span className="h-[3cqw] border border-ink/20" />
         <span className="h-[0.8cqw] w-[36%] bg-ink/30" />
         <span className="h-[7cqw] border border-ink/20" />
-        <span className="mt-[0.6cqw] h-[3.4cqw] w-[44%] bg-proof" />
+        <span className="mt-[0.6cqw] h-[3.4cqw] w-[44%] bg-accent" />
       </div>
 
       <div className="absolute bottom-[6%] left-[4cqw] flex w-[44cqw] gap-[2cqw]">
@@ -72,7 +72,7 @@ function ApexPhone() {
         <span className="h-[9cqw] border border-ink/20" />
         <span className="h-[2cqw] w-[38%] bg-ink/30" />
         <span className="h-[20cqw] border border-ink/20" />
-        <span className="h-[10cqw] w-[50%] bg-proof" />
+        <span className="h-[10cqw] w-[50%] bg-accent" />
       </div>
     </div>
   );
@@ -85,9 +85,9 @@ function NailDesktop() {
         <span className="h-[2.2cqw] w-[9cqw] bg-ink" />
         <span className="h-[0.7cqw] w-[16cqw] bg-ink/25" />
       </div>
-      <div className="flex h-[36%] flex-col justify-center gap-[1.6cqw] border-b border-ink/10 bg-peach/45 px-[4cqw]">
+      <div className="flex h-[36%] flex-col justify-center gap-[1.6cqw] border-b border-ink/10 bg-sand-tint px-[4cqw]">
         <span className="h-[4cqw] w-[36cqw] bg-ink" />
-        <span className="h-[0.9cqw] w-[24cqw] bg-coral" />
+        <span className="h-[0.9cqw] w-[24cqw] bg-sage" />
       </div>
       <div className="flex h-[14%] items-center gap-[2cqw] border-b border-ink/10 bg-white px-[4cqw]">
         <span className="h-[0.8cqw] w-[14cqw] bg-ink/25" />
@@ -95,7 +95,7 @@ function NailDesktop() {
         <span className="h-[0.8cqw] w-[12cqw] bg-ink/25" />
       </div>
       <div className="h-[18%] border-b border-ink/10 bg-paper" />
-      <div className="h-[16%] bg-peach/20" />
+      <div className="h-[16%] bg-sand-tint/50" />
     </div>
   );
 }
@@ -107,16 +107,16 @@ function NailPhone() {
         <span className="h-[4.4cqw] w-[20cqw] bg-ink" />
         <span className="h-[1.6cqw] w-[10cqw] bg-ink/30" />
       </div>
-      <div className="flex h-[28%] flex-col justify-center gap-[3.5cqw] border-b border-ink/10 bg-peach/45 px-[8cqw]">
+      <div className="flex h-[28%] flex-col justify-center gap-[3.5cqw] border-b border-ink/10 bg-sand-tint px-[8cqw]">
         <span className="h-[8cqw] w-[70%] bg-ink" />
-        <span className="h-[2cqw] w-[50%] bg-coral" />
+        <span className="h-[2cqw] w-[50%] bg-sage" />
       </div>
       <div className="flex h-[12%] items-center gap-[4cqw] border-b border-ink/10 bg-white px-[8cqw]">
         <span className="h-[1.8cqw] w-[22cqw] bg-ink/25" />
         <span className="h-[1.8cqw] w-[16cqw] bg-ink/25" />
       </div>
       <div className="h-[24%] border-b border-ink/10 bg-paper" />
-      <div className="h-[29%] bg-peach/20" />
+      <div className="h-[29%] bg-sand-tint/50" />
     </div>
   );
 }

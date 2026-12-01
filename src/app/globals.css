@@ -24,25 +24,39 @@
   --breakpoint-2xl: 1536px;
 
   /*
-   * Palette. Neutrals dominate (about 85-90%); blue is the primary accent;
-   * coral and peach are small decorative accents only.
-   *   mute  secondary text, 5.2:1 on paper (passes WCAG AA for small text)
-   *   soft  #747681 is only 4.2:1 on paper: use for large or decorative
-   *         text, not for small labels
-   *   coral is 2.3:1 on paper: never use it as text colour, only for
-   *         borders, shapes and backgrounds
+   * Palette: warm ivory, charcoal and a restrained terracotta. Neutrals
+   * are about 85-90% of the page; accents are small details only.
+   *   paper / stone  page background and a warm-grey card surface
+   *   ink            headings and primary text, 15.6:1 on paper
+   *   graphite       body text, 8.8:1
+   *   mute           secondary text, 5.7:1 (AA for small text)
+   *   soft           4.3:1 on paper: large or decorative text only
+   *   accent         terracotta, 5.4:1 on paper and 6:1 behind white text,
+   *                  so it is safe as text, links and button fill
+   *   accent-soft    lighter terracotta for DARK surfaces only
+   *   accent-tint    very pale terracotta wash
+   *   sage           3:1 on paper: shapes, borders, icons, never small text
+   *   sage-deep      5.8:1 on paper: use when sage must carry text
+   *   sand           amber highlight, very occasional; shapes only
+   * Names changed from the earlier blue palette: proof -> accent,
+   * coral -> sage, peach -> sand.
    */
-  --color-paper: #f8f7f2;
-  --color-ink: #171923;
-  --color-graphite: #4a4d5a;
-  --color-mute: #666873;
-  --color-soft: #747681;
-  --color-rule: #e9e8e3;
-  --color-footer: #141414;
-  --color-proof: #263deb;
-  --color-proof-soft: #8e99ff;
-  --color-coral: #ff8066;
-  --color-peach: #f5c7ad;
+  --color-paper: #f8f4ec;
+  --color-stone: #f1ebdf;
+  --color-ink: #1f1b17;
+  --color-graphite: #4a443d;
+  --color-mute: #665f56;
+  --color-soft: #7a7369;
+  --color-rule: #e3dcce;
+  --color-footer: #1b1815;
+  --color-accent: #a8442a;
+  --color-accent-soft: #e8957a;
+  --color-accent-tint: #f4e1d8;
+  --color-sage: #7f9279;
+  --color-sage-deep: #4f6549;
+  --color-sage-tint: #e3eadd;
+  --color-sand: #d9a645;
+  --color-sand-tint: #f4e7c8;
 
   /* Easings */
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
@@ -105,6 +119,8 @@
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
+    /* Keeps the layout from shifting when the contact modal locks scroll */
+    scrollbar-gutter: stable;
     -webkit-text-size-adjust: 100%;
   }
 
@@ -116,22 +132,22 @@
   }
 
   ::selection {
-    background-color: var(--color-proof);
+    background-color: var(--color-accent);
     color: #ffffff;
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-proof);
+    outline: 2px solid var(--color-accent);
     outline-offset: 3px;
   }
 
   /* Dark surfaces (footer) opt in with data-theme="dark" */
   [data-theme="dark"] :focus-visible {
-    outline-color: var(--color-proof-soft);
+    outline-color: var(--color-accent-soft);
   }
 
   [data-theme="dark"] ::selection {
-    background-color: var(--color-proof-soft);
+    background-color: var(--color-accent-soft);
     color: var(--color-footer);
   }
 
@@ -240,16 +256,16 @@
   }
 }
 
-/* Vertical section rhythm: 72px mobile, 96px tablet, 128px desktop */
+/* Vertical section rhythm: 56px mobile, 72px tablet, 96px desktop */
 @utility section-space {
-  padding-block: 4.5rem;
+  padding-block: 3.5rem;
 
   @media (min-width: 810px) {
-    padding-block: 6rem;
+    padding-block: 4.5rem;
   }
 
   @media (min-width: 1200px) {
-    padding-block: 8rem;
+    padding-block: 6rem;
   }
 }
 
@@ -633,8 +649,8 @@
 /*   0.42  projects 0.50 stacks 0.58 timeline card                      */
 /*   0.60  ticker starts drifting                                       */
 /*   1.00  chips pop in, then roam the whole working-style card         */
-/*   1.25  timeline fill starts; 5 nodes at 1.25 / 1.75 / 2.25 / 2.75 / */
-/*         3.25 as the line reaches each (0.5s per segment, linear)     */
+/*   1.25  timeline starts and then LOOPS: one 20s cycle (fill 16s, hold */
+/*         2s, fade 1.2s). Nodes activate as the line reaches them      */
 /* ------------------------------------------------------------------ */
 
 .about-grid {
@@ -664,9 +680,67 @@
   --at: 0s;
 }
 
-/* When timeline node k is reached: card offset + 0.67s + k x 0.5s */
+/*
+ * Process timeline: ONE animated number drives everything.
+ * --about-p runs 0 -> 1 over a 20s cycle (see about-progress below):
+ *   0.02 - 0.82   the line fills, one segment per step (0.2 each, 4s)
+ *   0.82 - 0.92   all five steps stay complete
+ *   0.92 - 0.98   everything fades back
+ *   0.98 - 1      reset, then the cycle starts again
+ * Each step (li, with --k = 0..4) derives its own values from --about-p:
+ *   --about-f   how far its segment of the line is filled (0..1)
+ *   --about-a   how active its node, check and label are (0..1)
+ * The registered initial value 0.9 is the "all complete" state, so with
+ * no JavaScript, reduced motion, or no animation support the timeline is
+ * simply shown finished.
+ */
+@property --about-p {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0.9;
+}
+
+@keyframes about-progress {
+  from {
+    --about-p: 0;
+  }
+  to {
+    --about-p: 1;
+  }
+}
+
 [data-about-card="timeline"] li {
-  --d: calc(var(--at) + 0.67s + var(--k) * 0.5s);
+  --about-st: calc(0.02 + var(--k) * 0.2);
+  --about-f: clamp(0, calc((var(--about-p) - var(--about-st)) / 0.2), 1);
+  --about-a: calc(
+    clamp(0, calc((var(--about-p) - var(--about-st)) / 0.03), 1) *
+      clamp(0, calc((0.98 - var(--about-p)) / 0.06), 1)
+  );
+}
+
+[data-about-fill] {
+  scale: 1 var(--about-f, 1);
+  opacity: clamp(0, calc((0.98 - var(--about-p)) / 0.06), 1);
+}
+
+@media (min-width: 1200px) {
+  [data-about-fill] {
+    scale: var(--about-f, 1) 1;
+  }
+}
+
+/* The node is a white circle; an accent layer fades in over it, then the
+   check scales in. The label dims to 55% while its step is inactive. */
+[data-about-node-fill] {
+  opacity: var(--about-a, 1);
+}
+
+[data-about-check] {
+  scale: var(--about-a, 1);
+}
+
+[data-about-label] {
+  opacity: calc(0.55 + var(--about-a, 1) * 0.45);
 }
 
 /* Hover: a small lift on devices that can hover (not the portrait) */
@@ -679,7 +753,7 @@
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .about-card:hover {
     translate: 0 -2px;
-    box-shadow: 0 12px 28px -18px rgb(23 25 35 / 0.4);
+    box-shadow: 0 12px 28px -18px rgb(31 27 23 / 0.4);
     z-index: 20;
   }
 }
@@ -694,19 +768,19 @@
     z-index: 10;
     border-top: 1px solid var(--color-rule);
     border-left: 1px solid var(--color-rule);
-    box-shadow: 0 14px 32px -22px rgb(23 25 35 / 0.45);
+    box-shadow: 0 14px 32px -22px rgb(31 27 23 / 0.45);
   }
 }
 
-/* Portrait: clip-path wipe, image settle, cobalt edge halo */
+/* Portrait: clip-path wipe, image settle, terracotta edge halo */
 [data-about-frame] {
   clip-path: inset(0 0 0 0);
 }
 
 .about-halo {
   box-shadow:
-    inset 0 0 0 1px rgb(38 61 235 / 0.35),
-    inset 0 0 56px rgb(38 61 235 / 0.28);
+    inset 0 0 0 1px rgb(168 68 42 / 0.35),
+    inset 0 0 56px rgb(168 68 42 / 0.28);
 }
 
 /* Technology ticker. Two identical lists side by side; the track drifts
@@ -835,28 +909,9 @@
     scale: 0.8;
   }
 
-  /* Timeline: vertical fill below xl, horizontal at xl */
-  [data-about-state="pending"] [data-about-fill] {
-    scale: 1 0;
-  }
-
-  [data-about-state="pending"] [data-about-node] {
-    background-color: #ffffff;
-    border-color: var(--color-rule);
-  }
-
-  [data-about-state="pending"] [data-about-check] {
-    scale: 0;
-  }
-
-  [data-about-state="pending"] [data-about-label] {
-    color: var(--color-mute);
-  }
-
-  @media (min-width: 1200px) {
-    [data-about-state="pending"] [data-about-fill] {
-      scale: 0 1;
-    }
+  /* Timeline: starts empty while the card is hidden */
+  [data-about-card="timeline"][data-about-state="pending"] {
+    --about-p: 0;
   }
 
   /* Entrance transitions (only under "visible") */
@@ -880,22 +935,12 @@
     transition: opacity 0.5s ease-out calc(var(--at) + 0.7s);
   }
 
-  [data-about-state="visible"] [data-about-fill] {
-    transition: scale 0.5s linear var(--d);
-  }
-
-  [data-about-state="visible"] [data-about-node] {
-    transition:
-      background-color 0.3s ease-out var(--d),
-      border-color 0.3s ease-out var(--d);
-  }
-
-  [data-about-state="visible"] [data-about-check] {
-    transition: scale 0.35s var(--ease-out-expo) var(--d);
-  }
-
-  [data-about-state="visible"] [data-about-label] {
-    transition: color 0.3s ease-out var(--d);
+  /* Timeline: once its card has landed, the 20s cycle runs for as long
+     as the page is open (infinite, linear, never stops). Before it
+     starts, backwards fill keeps it empty. */
+  [data-about-card="timeline"][data-about-state="visible"] {
+    animation: about-progress 20s linear calc(var(--at) + 0.67s) infinite
+      backwards;
   }
 
   /* Chips: pop in once the card has landed, then roam the card */
@@ -903,11 +948,11 @@
     transition:
       opacity 0.4s ease-out calc(var(--at) + 0.66s),
       scale 0.5s var(--ease-out-expo) calc(var(--at) + 0.66s);
-    animation: about-roam-0 16s ease-in-out calc(var(--at) + 1.16s) infinite;
+    animation: about-roam-0 34s ease-in-out calc(var(--at) + 1.16s) infinite;
   }
 
   [data-about-state="visible"] [data-about-chip="1"] {
-    animation: about-roam-1 19s ease-in-out calc(var(--at) + 1.16s) infinite;
+    animation: about-roam-1 41s ease-in-out calc(var(--at) + 1.16s) infinite;
   }
 
   /* Ticker drift starts after its card has landed */
@@ -919,7 +964,7 @@
 /* ------------------------------------------------------------------ */
 /* Hero background glow                                                */
 /*                                                                     */
-/* A static, decorative wash: a soft peach glow and a faint blue haze,  */
+/* A static, decorative wash: a soft sand glow and a faint terracotta haze, */
 /* behind the hero stack. No animation, so nothing to reduce or pause.  */
 /* Rendered as an aria-hidden element in Hero.js.                       */
 /* ------------------------------------------------------------------ */
@@ -928,12 +973,12 @@
   background:
     radial-gradient(
       42rem 30rem at 84% 30%,
-      rgb(245 199 173 / 0.45),
+      rgb(217 166 69 / 0.2),
       transparent 70%
     ),
     radial-gradient(
       36rem 26rem at 98% 6%,
-      rgb(38 61 235 / 0.07),
+      rgb(168 68 42 / 0.07),
       transparent 70%
     );
 }

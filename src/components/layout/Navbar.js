@@ -10,7 +10,8 @@ import {
   useReducedMotion,
   useScroll,
 } from "framer-motion";
-import Button from "@/components/ui/Button";
+import ContactTrigger from "@/components/ui/ContactTrigger";
+import { useContactModal } from "@/components/layout/ContactModal";
 import { site } from "@/data/site";
 import { ease } from "@/lib/motion";
 import { cn } from "@/lib/utils";
@@ -30,7 +31,8 @@ import { cn } from "@/lib/utils";
  *   hides while the menu is open or while keyboard focus is inside it,
  *   and it does not auto-hide at all with reduced motion.
  * - Desktop (810px+): links with a rolling label and a sliding active
- *   marker, plus a compact contact button.
+ *   marker, plus a compact contact button that opens the contact modal
+ *   (ContactModal.js). In the mobile menu, "Contact" opens it too.
  * - Mobile: a menu button opens a full-screen modal dialog.
  *     Open:   focus moves into the dialog; the header, main and footer
  *             become inert; page scroll is locked.
@@ -60,7 +62,7 @@ function NavLink({ item, isActive, reduce }) {
       aria-current={isActive ? "location" : undefined}
       className={cn(
         "group type-ui relative inline-block transition-colors duration-300",
-        isActive ? "text-ink" : "text-graphite can-hover:text-ink",
+        isActive ? "text-ink" : "text-graphite can-hover:text-ink"
       )}
     >
       {isActive ? (
@@ -68,14 +70,14 @@ function NavLink({ item, isActive, reduce }) {
           layoutId="nav-marker"
           aria-hidden="true"
           transition={reduce ? { duration: 0 } : MARKER_SPRING}
-          className="absolute top-1/2 -left-3.5 size-1.5 -translate-y-1/2 bg-proof"
+          className="absolute top-1/2 -left-3.5 size-1.5 -translate-y-1/2 bg-accent"
         />
       ) : null}
       <span className="relative block overflow-hidden py-1">
         <span
           className={cn(
             "block can-hover-group:-translate-y-full group-focus-visible:-translate-y-full",
-            rollMotion,
+            rollMotion
           )}
         >
           {item.label}
@@ -84,7 +86,7 @@ function NavLink({ item, isActive, reduce }) {
           aria-hidden="true"
           className={cn(
             "absolute inset-x-0 top-1 block translate-y-[130%] text-ink can-hover-group:translate-y-0 group-focus-visible:translate-y-0",
-            rollMotion,
+            rollMotion
           )}
         >
           {item.label}
@@ -96,6 +98,7 @@ function NavLink({ item, isActive, reduce }) {
 
 export default function Navbar() {
   const reduce = useReducedMotion();
+  const { openContact } = useContactModal();
   const pathname = usePathname();
   const isHome = pathname === "/";
   const { scrollY } = useScroll();
@@ -150,7 +153,7 @@ export default function Navbar() {
           if (entry.isIntersecting) setObserved(entry.target.id);
         });
       },
-      { rootMargin: "-45% 0px -50% 0px" },
+      { rootMargin: "-45% 0px -50% 0px" }
     );
 
     elements.forEach((element) => observer.observe(element));
@@ -213,7 +216,9 @@ export default function Navbar() {
       }
       if (event.key !== "Tab" || !panelRef.current) return;
 
-      const items = Array.from(panelRef.current.querySelectorAll(FOCUSABLE));
+      const items = Array.from(
+        panelRef.current.querySelectorAll(FOCUSABLE)
+      );
       if (!items.length) {
         event.preventDefault();
         panelRef.current.focus();
@@ -293,7 +298,7 @@ export default function Navbar() {
         className={cn(
           "fixed inset-x-0 top-0 z-50 border-b transition-[height,background-color,border-color] duration-[350ms] ease-out-expo",
           barHeight,
-          scrolled ? "border-rule bg-paper" : "border-rule/60 bg-transparent",
+          scrolled ? "border-rule bg-paper" : "border-rule/60 bg-transparent"
         )}
       >
         <div className="container-page flex h-full items-center justify-between gap-6">
@@ -319,9 +324,7 @@ export default function Navbar() {
           </nav>
 
           <div className="hidden md:block">
-            <Button href="/#contact" size="sm">
-              Contact me
-            </Button>
+            <ContactTrigger size="sm">Contact me</ContactTrigger>
           </div>
 
           <button
@@ -383,7 +386,7 @@ export default function Navbar() {
             <div
               className={cn(
                 "container-page flex shrink-0 items-center justify-between border-b border-rule/60",
-                barHeight,
+                barHeight
               )}
             >
               <Link
@@ -432,7 +435,18 @@ export default function Navbar() {
                     >
                       <Link
                         href={item.href}
-                        onClick={handleMenuLink}
+                        onClick={(event) => {
+                          if (item.id === "contact") {
+                            // Contact opens the modal. The menu closes first
+                            // (releasing its own lock); focus then returns
+                            // to the menu button when the modal closes.
+                            event.preventDefault();
+                            handleMenuLink();
+                            openContact(buttonRef.current);
+                            return;
+                          }
+                          handleMenuLink();
+                        }}
                         aria-current={
                           active === item.id ? "location" : undefined
                         }
@@ -440,7 +454,7 @@ export default function Navbar() {
                       >
                         <span
                           aria-hidden="true"
-                          className="type-note text-proof"
+                          className="type-note text-accent"
                         >
                           {String(index + 1).padStart(2, "0")}
                         </span>

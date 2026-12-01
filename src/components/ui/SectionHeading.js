@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
  * Server component; only AnimatedText is a client component.
  *
  *   id     heading id, used by the section's aria-labelledby
- *   label  optional small proof-blue annotation above the title
+ *   label  optional small accent annotation above the title
  *   as     heading level, "h2" by default
  */
 export default function SectionHeading({
@@ -18,8 +18,8 @@ export default function SectionHeading({
   className,
 }) {
   return (
-    <header className={cn("flex flex-col gap-6", className)}>
-      {label ? <p className="type-note text-proof">{label}</p> : null}
+    <header className={cn("flex flex-col gap-4 md:gap-5", className)}>
+      {label ? <p className="type-note text-accent">{label}</p> : null}
       <AnimatedText
         as={as}
         id={id}

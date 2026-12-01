@@ -78,7 +78,7 @@ function ServerFace({ highlighted }) {
         <span
           className={cn(
             "transition-colors duration-500",
-            highlighted ? "text-proof" : "text-ink",
+            highlighted ? "text-accent" : "text-ink"
           )}
         >
           GET
@@ -89,7 +89,7 @@ function ServerFace({ highlighted }) {
         <span
           className={cn(
             "transition-colors duration-500",
-            highlighted ? "text-proof" : "text-ink",
+            highlighted ? "text-accent" : "text-ink"
           )}
         >
           POST
@@ -128,7 +128,15 @@ function DataFace() {
  * shift: -1 moves the plane up, +1 down, 0 stays. The distance comes from
  * the CSS variables, so the plane wrapper has no JavaScript-driven transform.
  */
-function Plane({ shift, name, stack, highlighted, dimmed, reduce, children }) {
+function Plane({
+  shift,
+  name,
+  stack,
+  highlighted,
+  dimmed,
+  reduce,
+  children,
+}) {
   const wrapperStyle =
     shift === 0
       ? undefined
@@ -137,7 +145,10 @@ function Plane({ shift, name, stack, highlighted, dimmed, reduce, children }) {
         };
 
   return (
-    <div className="absolute inset-x-0 top-[8%] bottom-0" style={wrapperStyle}>
+    <div
+      className="absolute inset-x-0 top-[8%] bottom-0"
+      style={wrapperStyle}
+    >
       <motion.div
         className="absolute inset-0"
         initial={false}
@@ -149,8 +160,8 @@ function Plane({ shift, name, stack, highlighted, dimmed, reduce, children }) {
       >
         <div
           className={cn(
-            "absolute top-1/2 left-[10cqw] aspect-[4/3] w-[52cqw] -translate-y-1/2 border bg-white shadow-[0_2.5cqw_3cqw_-1.5cqw_rgba(26,28,28,0.22)] transition-colors duration-500",
-            highlighted ? "border-proof" : "border-ink/15",
+            "absolute top-1/2 left-[10cqw] aspect-[4/3] w-[52cqw] -translate-y-1/2 border bg-white shadow-[0_2.5cqw_3cqw_-1.5cqw_rgba(31,27,23,0.22)] transition-colors duration-500",
+            highlighted ? "border-accent" : "border-ink/15"
           )}
           style={{ transform: FACE_TRANSFORM }}
         >
@@ -162,14 +173,14 @@ function Plane({ shift, name, stack, highlighted, dimmed, reduce, children }) {
             aria-hidden="true"
             className={cn(
               "h-px w-[3cqw] shrink-0 transition-colors duration-500",
-              highlighted ? "bg-proof" : "bg-ink/25",
+              highlighted ? "bg-accent" : "bg-ink/25"
             )}
           />
           <span className="flex flex-col gap-0.5">
             <span
               className={cn(
                 "type-note transition-colors duration-500",
-                highlighted ? "text-proof" : "text-mute",
+                highlighted ? "text-accent" : "text-mute"
               )}
             >
               {name}
@@ -194,7 +205,9 @@ export default function HeroStack({ active = 0, className }) {
   // Scroll adds up to 25% extra spread. Reduced motion keeps it at 0.
   const { scrollY } = useScroll();
   const scrollExtra = useTransform(scrollY, (value) =>
-    reducedRef.current ? 0 : (Math.min(Math.max(value, 0), 600) / 600) * 0.25,
+    reducedRef.current
+      ? 0
+      : (Math.min(Math.max(value, 0), 600) / 600) * 0.25
   );
 
   // Subtle mouse tilt, measured against this component's own box
@@ -202,11 +215,11 @@ export default function HeroStack({ active = 0, className }) {
   const pointerY = useMotionValue(0);
   const rotateY = useSpring(
     useTransform(pointerX, [-1, 1], [-TILT_DEGREES, TILT_DEGREES]),
-    TILT_SPRING,
+    TILT_SPRING
   );
   const rotateX = useSpring(
     useTransform(pointerY, [-1, 1], [TILT_DEGREES, -TILT_DEGREES]),
-    TILT_SPRING,
+    TILT_SPRING
   );
 
   const handlePointerMove = (event) => {
@@ -249,19 +262,19 @@ export default function HeroStack({ active = 0, className }) {
             {/* Crop marks */}
             <span
               aria-hidden="true"
-              className="absolute top-0 left-0 size-3 border-t border-l border-proof/60"
+              className="absolute top-0 left-0 size-3 border-t border-l border-accent/60"
             />
             <span
               aria-hidden="true"
-              className="absolute top-0 right-0 size-3 border-t border-r border-proof/60"
+              className="absolute top-0 right-0 size-3 border-t border-r border-accent/60"
             />
             <span
               aria-hidden="true"
-              className="absolute bottom-0 left-0 size-3 border-b border-l border-proof/60"
+              className="absolute bottom-0 left-0 size-3 border-b border-l border-accent/60"
             />
             <span
               aria-hidden="true"
-              className="absolute right-0 bottom-0 size-3 border-r border-b border-proof/60"
+              className="absolute right-0 bottom-0 size-3 border-r border-b border-accent/60"
             />
 
             {/* Spine and live dot (deployment), behind the planes */}
@@ -272,19 +285,19 @@ export default function HeroStack({ active = 0, className }) {
               <span
                 className={cn(
                   "absolute top-[2%] bottom-0 left-[36cqw] border-l border-dashed transition-colors duration-500",
-                  isDeploy ? "border-proof" : "border-proof/40",
+                  isDeploy ? "border-accent" : "border-accent/40"
                 )}
               />
               <span
                 className={cn(
-                  "absolute top-0 left-[36cqw] size-2.5 -translate-x-1/2 rounded-full bg-proof",
-                  isDeploy && "animate-blink",
+                  "absolute top-0 left-[36cqw] size-2.5 -translate-x-1/2 rounded-full bg-accent",
+                  isDeploy && "animate-blink"
                 )}
               />
               <span
                 className={cn(
                   "type-note absolute top-0 left-[39cqw] -translate-y-[18%] transition-colors duration-500",
-                  isDeploy ? "text-proof" : "text-mute",
+                  isDeploy ? "text-accent" : "text-mute"
                 )}
               >
                 04 Deployment

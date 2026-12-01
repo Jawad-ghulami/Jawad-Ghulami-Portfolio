@@ -20,12 +20,12 @@ export default function Projects() {
       aria-labelledby="projects-title"
       className="section-space"
     >
-      <div className="container-page flex flex-col gap-20 md:gap-24">
+      <div className="container-page flex flex-col gap-12 md:gap-14">
         <SectionHeading id="projects-title" title="Selected work">
           {intro}
         </SectionHeading>
 
-        <div className="flex flex-col gap-24 md:gap-32 xl:gap-40">
+        <div className="flex flex-col gap-16 md:gap-20 xl:gap-24">
           {featuredProjects.map((project, index) => (
             <ProjectPlate
               key={project.slug}

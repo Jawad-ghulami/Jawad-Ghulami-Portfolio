@@ -1,18 +1,9 @@
 import Link from "next/link";
-import {
-  ArrowUpRight,
-  Atom,
-  Braces,
-  Check,
-  Code,
-  LayoutGrid,
-  MousePointer2,
-  Palette,
-  Triangle,
-  Wind,
-} from "lucide-react";
+import { ArrowUpRight, Check, MousePointer2 } from "lucide-react";
 import AboutPortrait from "@/components/ui/AboutPortrait";
 import AboutStage from "@/components/ui/AboutStage";
+import RevealHeading from "@/components/ui/RevealHeading";
+import ToolIcon from "@/components/ui/ToolIcon";
 import {
   about,
   aboutStacks,
@@ -36,7 +27,7 @@ import { cn } from "@/lib/utils";
  *
  *            col 1            col 2                 col 3
  *   row 1  +-------------+------------------+------------------+
- *          |             | Ticker           | Statement (h2)   |
+ *          |             | Ticker           | Statement        |
  *   row 2  |  Portrait   +------------------+------------------+
  *          |  rows 1-3   | Focus            | Working style    |
  *   row 3  |             | rows 2-3         +------------------+
@@ -55,16 +46,6 @@ import { cn } from "@/lib/utils";
  * Content comes from data/about.js and data/projects.js. Nothing here is a
  * statistic: no years, counts, levels or percentages.
  */
-
-const TOOL_ICONS = {
-  HTML: Code,
-  CSS: Palette,
-  JavaScript: Braces,
-  React: Atom,
-  "Next.js": Triangle,
-  "Tailwind CSS": Wind,
-  Bootstrap: LayoutGrid,
-};
 
 const labelClass =
   "type-note uppercase tracking-[0.14em] text-mute";
@@ -175,20 +156,17 @@ function Card({ id, at, interactive = true, className, children, ...rest }) {
 function ToolList({ items }) {
   return (
     <ul role="list" className="about-list">
-      {items.map((name) => {
-        const Icon = TOOL_ICONS[name] ?? Code;
-        return (
-          <li
-            key={name}
-            className="flex shrink-0 flex-col items-center gap-2 px-4"
-          >
-            <Icon className="size-7 text-proof" strokeWidth={1.5} />
-            <span className="type-note uppercase tracking-[0.12em] whitespace-nowrap text-mute">
-              {name}
-            </span>
-          </li>
-        );
-      })}
+      {items.map((name) => (
+        <li
+          key={name}
+          className="flex shrink-0 flex-col items-center gap-2 px-4"
+        >
+          <ToolIcon name={name} className="size-8" />
+          <span className="type-note uppercase tracking-[0.12em] whitespace-nowrap text-mute">
+            {name}
+          </span>
+        </li>
+      ))}
     </ul>
   );
 }
@@ -198,7 +176,7 @@ function StackGroup({ label, status, items }) {
     <div>
       <h4 className="flex items-baseline justify-between gap-3">
         <span className="type-ui text-ink">{label}</span>
-        <span className="type-note text-proof">{status}</span>
+        <span className="type-note text-accent">{status}</span>
       </h4>
       <ul
         role="list"
@@ -240,7 +218,9 @@ export default function About() {
       aria-labelledby="about-title"
       className="section-space border-t border-rule"
     >
-      <div className="container-page">
+      <div className="container-page flex flex-col gap-10 md:gap-12">
+        <RevealHeading id="about-title" title={about.label} />
+
         <AboutStage className="about-grid grid grid-cols-1 border-t border-l border-rule md:grid-cols-2 xl:grid-cols-3">
           {/* 1. Portrait: col 1, rows 1-3 */}
           <Card
@@ -267,27 +247,26 @@ export default function About() {
             />
           </Card>
 
-          {/* 2. Statement (the section h2): col 3, row 1 */}
+          {/* 2. Statement (an h3 under the section's "About" h2): col 3, row 1 */}
           <Card
             id="statement"
             at="0.18s"
             className="about-card--lifted flex flex-col justify-between gap-6 bg-white p-5 md:p-6 xl:col-start-3 xl:row-start-1"
           >
             <div className="flex flex-col gap-3">
-              <p className={labelClass}>{about.label}</p>
-              <h2
-                id="about-title"
+              <p className={labelClass}>Introduction</p>
+              <h3
                 className="font-display text-[clamp(1.25rem,1rem+0.9vw,1.625rem)] leading-[1.18] font-light tracking-[-0.015em] text-ink [font-optical-sizing:auto]"
               >
                 {about.statement}
-              </h2>
+              </h3>
             </div>
             <p className="type-note text-mute">
               {site.name} · {about.role}
             </p>
             <span
               aria-hidden="true"
-              className="absolute inset-x-0 bottom-0 h-[3px] bg-coral"
+              className="absolute inset-x-0 bottom-0 h-[3px] bg-sage"
             />
           </Card>
 
@@ -315,7 +294,7 @@ export default function About() {
           >
             <p className={labelClass}>{focusCard.label}</p>
 
-            <div className="relative mx-auto flex h-[8.5rem] w-[9.5rem] items-center justify-center text-coral">
+            <div className="relative mx-auto flex h-[8.5rem] w-[9.5rem] items-center justify-center text-sage">
               <Laurel className="absolute inset-0 size-full" />
               <span className="relative font-display text-[1.375rem] font-light text-ink [font-optical-sizing:auto]">
                 {focusCard.badge}
@@ -351,7 +330,7 @@ export default function About() {
                   data-about-chip={index}
                   className={cn(
                     "about-chip type-note absolute inline-flex items-center gap-1.5 rounded-full px-3 py-1 whitespace-nowrap",
-                    index === 0 ? "bg-proof text-white" : "bg-coral text-ink"
+                    index === 0 ? "bg-accent text-white" : "bg-sage text-ink"
                   )}
                 >
                   <MousePointer2 className="size-3" strokeWidth={2} />
@@ -365,7 +344,7 @@ export default function About() {
           <Card
             id="projects"
             at="0.42s"
-            className="flex flex-col gap-3 bg-peach/25 p-5 md:p-6 xl:col-start-3 xl:row-start-3"
+            className="flex flex-col gap-3 bg-sand-tint/60 p-5 md:p-6 xl:col-start-3 xl:row-start-3"
           >
             <p className={labelClass}>Projects</p>
             <h3 className="type-heading text-ink">Independently built</h3>
@@ -383,7 +362,7 @@ export default function About() {
             )}
             <Link
               href="/projects"
-              className="type-ui mt-auto inline-flex items-center gap-1.5 pt-2 text-proof"
+              className="type-ui mt-auto inline-flex items-center gap-1.5 pt-2 text-accent"
             >
               View projects
               <ArrowUpRight className="size-4" aria-hidden="true" />
@@ -436,7 +415,7 @@ export default function About() {
                         >
                           <span
                             data-about-fill
-                            className="absolute inset-0 origin-top bg-proof xl:origin-left"
+                            className="absolute inset-0 origin-top bg-accent xl:origin-left"
                           />
                         </span>
                       )}
@@ -444,11 +423,15 @@ export default function About() {
                       <span
                         aria-hidden="true"
                         data-about-node
-                        className="relative z-10 grid size-6 shrink-0 place-items-center rounded-full border border-proof bg-proof text-white"
+                        className="relative z-10 grid size-6 shrink-0 place-items-center rounded-full border border-rule bg-white text-white"
                       >
+                        <span
+                          data-about-node-fill
+                          className="absolute -inset-px rounded-full bg-accent"
+                        />
                         <Check
                           data-about-check
-                          className="size-3.5"
+                          className="relative size-3.5"
                           strokeWidth={3}
                         />
                       </span>

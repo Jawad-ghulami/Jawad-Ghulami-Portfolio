@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
  * technology reads it normally.
  *
  *   id         heading id, used by the section's aria-labelledby
- *   label      optional small proof-blue annotation above the title
+ *   label      optional small accent annotation above the title
  *   title      heading text
  *   as         heading level, "h2" by default
  *   children   optional intro text
@@ -28,9 +28,16 @@ export default function RevealHeading({
   const words = title.split(" ");
 
   return (
-    <ScrollReveal as="header" className={cn("flex flex-col gap-6", className)}>
+    <ScrollReveal
+      as="header"
+      className={cn("flex flex-col gap-4 md:gap-5", className)}
+    >
       {label ? (
-        <p data-sr="fade" style={{ "--i": 0 }} className="type-note text-proof">
+        <p
+          data-sr="fade"
+          style={{ "--i": 0 }}
+          className="type-note text-accent"
+        >
           {label}
         </p>
       ) : null}

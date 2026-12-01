@@ -45,23 +45,23 @@ const titleLevels = { h2: 2, h3: 3, h4: 4 };
 
 const itemStyle = (order) => ({ "--i": order });
 
-// Per-project accent, chosen from project.visual: blue for the business
-// site, coral for the nail artist site. Decorative only (bars, crop marks,
-// tag underlines, the chip); text colours stay ink or blue, because coral
+// Per-project accent, chosen from project.visual: terracotta for the business
+// site, sage for the nail artist site. Decorative only (bars, crop marks,
+// tag underlines, the chip); text colours stay ink or terracotta, because sage
 // is too light to read as text. Literal class strings for Tailwind.
 const accents = {
   apex: {
-    bar: "bg-proof",
-    mark: "border-proof/60",
-    underline: "bg-proof",
-    chip: "bg-proof text-white",
-    number: "text-proof",
+    bar: "bg-accent",
+    mark: "border-accent/60",
+    underline: "bg-accent",
+    chip: "bg-accent text-white",
+    number: "text-accent",
   },
   nail: {
-    bar: "bg-coral",
-    mark: "border-coral",
-    underline: "bg-coral",
-    chip: "bg-coral text-ink",
+    bar: "bg-sage",
+    mark: "border-sage",
+    underline: "bg-sage",
+    chip: "bg-sage text-ink",
     number: "text-ink",
   },
 };
@@ -156,7 +156,7 @@ export default function ProjectPlate({
       ref={ref}
       data-plate=""
       aria-labelledby={titleId}
-      className="flex flex-col gap-8 md:gap-10"
+      className="flex flex-col gap-6 md:gap-8"
     >
       <div
         aria-hidden="true"
@@ -164,7 +164,7 @@ export default function ProjectPlate({
         className="h-px w-full bg-rule"
       />
 
-      <div className="grid gap-10 md:gap-12 xl:grid-cols-12 xl:gap-x-8">
+      <div className="grid gap-8 md:gap-10 xl:grid-cols-12 xl:gap-x-8">
         {/* Visual */}
         <figure
           className={cn(
@@ -256,7 +256,7 @@ export default function ProjectPlate({
               >
                 <div
                   data-plate-phone-hover=""
-                  className="relative aspect-[780/1688] overflow-hidden border border-ink/20 bg-white shadow-[0_14px_30px_-12px_rgba(23,25,35,0.3)]"
+                  className="relative aspect-[780/1688] overflow-hidden border border-ink/20 bg-white shadow-[0_14px_30px_-12px_rgba(31,27,23,0.3)]"
                 >
                   {hasMobile ? (
                     <Image
@@ -293,7 +293,7 @@ export default function ProjectPlate({
         {/* Text */}
         <div
           className={cn(
-            "flex min-w-0 flex-col gap-7 xl:row-start-1 xl:self-end",
+            "flex min-w-0 flex-col gap-5 xl:row-start-1 xl:self-end",
             isWide
               ? "xl:col-span-4 xl:col-start-9"
               : "xl:col-span-5 xl:col-start-1"
@@ -349,14 +349,17 @@ export default function ProjectPlate({
 
           {project.scope?.length ? (
             <div data-plate-item="" style={itemStyle(4)}>
-              <ScopeTag id={scopeId} className="type-note mb-3 text-mute">
+              <ScopeTag id={scopeId} className="type-note mb-2.5 text-mute">
                 Scope
               </ScopeTag>
-              <ul aria-labelledby={scopeId} className="flex flex-col">
+              <ul
+                aria-labelledby={scopeId}
+                className="flex flex-wrap gap-2"
+              >
                 {project.scope.map((item) => (
                   <li
                     key={item}
-                    className="type-body border-t border-rule py-2 text-graphite last:border-b"
+                    className="type-note border border-rule bg-white px-2.5 py-1.5 text-graphite"
                   >
                     {item}
                   </li>

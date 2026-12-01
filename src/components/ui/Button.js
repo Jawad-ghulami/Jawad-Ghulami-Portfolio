@@ -22,16 +22,24 @@ import { cn } from "@/lib/utils";
  *   triggers the same wipe and roll.
  */
 
+// Variants: primary (accent), secondary (outline), onDark (accent on a dark
+// surface) and light (outline on a dark surface).
 const variants = {
   primary: {
-    root: "border-proof bg-proof text-white",
+    root: "border-accent bg-accent text-white",
     fill: "bg-ink",
     rolled: "text-paper",
   },
   secondary: {
-    root: "border-ink/25 bg-transparent text-ink can-hover:border-proof focus-visible:border-proof",
-    fill: "bg-proof",
+    root: "border-ink/25 bg-transparent text-ink can-hover:border-accent focus-visible:border-accent",
+    fill: "bg-accent",
     rolled: "text-white",
+  },
+  // Accent button for dark surfaces: the fill wipes to paper
+  onDark: {
+    root: "border-accent bg-accent text-white",
+    fill: "bg-paper",
+    rolled: "text-footer",
   },
   light: {
     root: "border-paper/30 bg-transparent text-paper can-hover:border-paper focus-visible:border-paper",

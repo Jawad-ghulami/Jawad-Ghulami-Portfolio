@@ -1,6 +1,7 @@
 import { Newsreader, Geist, Geist_Mono } from "next/font/google";
 import Link from "next/link";
 import "./globals.css";
+import { ContactProvider } from "@/components/layout/ContactModal";
 import Navbar from "@/components/layout/Navbar";
 import { site } from "@/data/site";
 
@@ -67,7 +68,7 @@ export const metadata = {
 export const viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#F8F7F2",
+  themeColor: "#F8F4EC",
 };
 
 /*
@@ -87,7 +88,7 @@ export const viewport = {
 const noScriptCss =
   "[data-reveal]{opacity:1!important;transform:none!important;filter:none!important}" +
   "[data-js-only]{display:none!important}" +
-  "[data-site-header]{background-color:#f8f7f2!important;border-color:#e9e8e3!important}" +
+  "[data-site-header]{background-color:#f8f4ec!important;border-color:#e3dcce!important}" +
   "[data-marquee-mask]{overflow:visible!important;-webkit-mask-image:none!important;mask-image:none!important}" +
   "[data-marquee-track]{width:100%!important;max-width:90rem!important;margin-inline:auto!important;transform:none!important;padding-inline:1.25rem!important}" +
   "@media(min-width:810px){[data-marquee-track]{padding-inline:2rem!important}}" +
@@ -113,35 +114,37 @@ export default function RootLayout({ children }) {
         >
           Skip to content
         </a>
-        <Navbar />
+        <ContactProvider>
+          <Navbar />
 
-        {/* No-JavaScript navigation for narrow screens. Not rendered at all
-            when JavaScript runs, so it can never duplicate the modal menu.
-            From 810px the normal desktop navigation is already usable, so
-            this list is hidden there (md:hidden). pt-[72px] reserves the
-            height of the fixed header. Hrefs are "/#section", so it works
-            on every page. */}
-        <noscript>
-          <nav
-            aria-label="Page sections"
-            className="border-b border-rule bg-paper pt-[72px] md:hidden"
-          >
-            <ul className="container-page flex flex-wrap gap-x-6 gap-y-2 py-3">
-              {site.nav.map((item) => (
-                <li key={item.id}>
-                  <Link
-                    href={item.href}
-                    className="type-ui text-ink underline decoration-ink/30 underline-offset-4"
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </noscript>
+          {/* No-JavaScript navigation for narrow screens. Not rendered at all
+              when JavaScript runs, so it can never duplicate the modal menu.
+              From 810px the normal desktop navigation is already usable, so
+              this list is hidden there (md:hidden). pt-[72px] reserves the
+              height of the fixed header. Hrefs are "/#section", so it works
+              on every page. */}
+          <noscript>
+            <nav
+              aria-label="Page sections"
+              className="border-b border-rule bg-paper pt-[72px] md:hidden"
+            >
+              <ul className="container-page flex flex-wrap gap-x-6 gap-y-2 py-3">
+                {site.nav.map((item) => (
+                  <li key={item.id}>
+                    <Link
+                      href={item.href}
+                      className="type-ui text-ink underline decoration-ink/30 underline-offset-4"
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </noscript>
 
-        {children}
+          {children}
+        </ContactProvider>
       </body>
     </html>
   );
