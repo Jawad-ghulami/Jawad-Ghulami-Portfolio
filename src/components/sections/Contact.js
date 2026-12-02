@@ -1,4 +1,4 @@
-import { Mail, MessageCircle, Phone, Download } from "lucide-react";
+import { Mail, MessageCircle, Phone, Download, Send } from "lucide-react";
 import ContactForm from "@/components/ui/ContactForm";
 import { Reveal } from "@/components/ui/Reveal";
 import SocialIcon from "@/components/ui/SocialIcon";
@@ -120,15 +120,30 @@ export default function Contact() {
         </div>
 
         <Reveal delay={0.25} className="min-w-0 xl:col-span-7">
-          <div className="relative border border-ink/10 bg-white p-6 shadow-[0_24px_60px_-40px_rgba(31,27,23,0.35)] sm:p-9">
-            <span
-              aria-hidden="true"
-              className="absolute inset-x-0 top-0 h-[3px] bg-accent"
-            />
-            <h3 className="type-heading mb-6 text-ink">
-              Send me a message
-            </h3>
-            <ContactForm variant="inline" />
+          <div className="relative overflow-hidden rounded-3xl border border-ink/10 bg-white shadow-[0_30px_80px_-45px_rgba(31,27,23,0.45)]">
+            <div className="flex items-center gap-4 border-b border-ink/10 bg-gradient-to-r from-accent-tint via-white to-white px-6 py-6 sm:px-9">
+              <span
+                aria-hidden="true"
+                className="grid size-11 shrink-0 place-items-center rounded-full bg-accent text-white"
+              >
+                <Send className="size-5" strokeWidth={1.5} />
+              </span>
+              <div>
+                <h3 className="type-heading text-ink">Send me a message</h3>
+                <p className="type-note text-mute">
+                  All fields are required. I reply by email.
+                </p>
+              </div>
+            </div>
+            <div className="p-6 sm:p-9">
+              <ContactForm variant="inline" />
+            <noscript>
+              <p className="type-body text-graphite">
+                The message form needs JavaScript. Please use the email, phone
+                or WhatsApp links instead.
+              </p>
+            </noscript>
+            </div>
           </div>
         </Reveal>
       </div>

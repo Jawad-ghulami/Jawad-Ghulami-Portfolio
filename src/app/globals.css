@@ -600,6 +600,30 @@
 }
 
 /* ------------------------------------------------------------------ */
+/* FAQ (native <details>)                                              */
+/* Opening fades and lifts the answer. Closing is instant, because a   */
+/* <details> element cannot animate closing without JavaScript. Off    */
+/* for reduced motion.                                                 */
+/* ------------------------------------------------------------------ */
+
+@keyframes faq-open {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  details[open] > [data-faq-answer] {
+    animation: faq-open 0.4s var(--ease-out-expo);
+  }
+}
+
+/* ------------------------------------------------------------------ */
 /* Reduced motion and no-JavaScript                                    */
 /* ------------------------------------------------------------------ */
 

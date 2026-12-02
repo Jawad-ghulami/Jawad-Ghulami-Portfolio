@@ -195,7 +195,7 @@ export function ContactProvider({ children }) {
               aria-modal="true"
               aria-labelledby="contact-dialog-title"
               tabIndex={-1}
-              className="relative my-auto w-full max-w-[40rem] border border-ink/10 bg-paper shadow-[0_30px_80px_-30px_rgba(31,27,23,0.55)] outline-none max-sm:max-h-[94dvh] max-sm:overflow-y-auto"
+              className="relative my-auto w-full max-w-[40rem] overflow-hidden rounded-t-3xl border border-ink/10 bg-white sm:rounded-3xl shadow-[0_30px_80px_-30px_rgba(31,27,23,0.55)] outline-none max-sm:max-h-[94dvh] max-sm:overflow-y-auto"
               initial={reduce ? { opacity: 0 } : { opacity: 0, y: 28, scale: 0.98 }}
               animate={
                 reduce

@@ -41,6 +41,12 @@ import { cn } from "@/lib/utils";
  */
 
 const LIMITS = { name: 100, email: 254, subject: 150, message: 2000 };
+const TOPICS = [
+  "Website project",
+  "Landing page",
+  "Job opportunity",
+  "Something else",
+];
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 function validate(values) {
@@ -81,6 +87,7 @@ function Field({
   autoComplete,
   inputRef,
   fieldId,
+  placeholder,
 }) {
   const errorId = `${fieldId}-error`;
   const hintId = `${fieldId}-hint`;
@@ -89,10 +96,12 @@ function Field({
     undefined;
 
   const control = cn(
-    "type-body w-full rounded-[2px] border bg-white px-4 text-ink transition-[border-color,box-shadow] duration-200 placeholder:text-soft",
-    "focus:border-accent focus:shadow-[0_0_0_3px_rgba(29,107,102,0.14)]",
-    error ? "border-accent" : "border-ink/20 can-hover:border-ink/40",
-    multiline ? "min-h-36 resize-y py-3" : "h-12"
+    "type-body w-full rounded-xl border bg-stone/60 px-4 text-ink transition-[border-color,box-shadow,background-color] duration-200 placeholder:text-soft",
+    "focus:border-accent focus:bg-white focus:shadow-[0_0_0_4px_rgba(29,107,102,0.14)]",
+    error
+      ? "border-accent bg-white"
+      : "border-ink/10 can-hover:border-ink/30 can-hover:bg-white",
+    multiline ? "min-h-40 resize-y py-3.5" : "h-[52px]"
   );
 
   const shared = {
@@ -107,12 +116,13 @@ function Field({
     "aria-invalid": error ? "true" : undefined,
     "aria-describedby": describedBy,
     maxLength: LIMITS[name],
+    placeholder,
     className: control,
   };
 
   return (
     <div className="flex flex-col gap-2">
-      <label htmlFor={fieldId} className="type-ui text-ink">
+      <label htmlFor={fieldId} className="type-ui font-medium text-ink">
         {label}
         <span className="sr-only"> (required)</span>
         <span aria-hidden="true" className="ml-1 text-accent">
@@ -127,7 +137,7 @@ function Field({
       )}
 
       {hint ? (
-        <p id={hintId} className="type-note text-mute">
+        <p id={hintId} className="type-note text-right text-mute">
           {hint}
         </p>
       ) : null}
@@ -199,6 +209,14 @@ export default function ContactForm({
     setTouched((current) => ({ ...current, [name]: true }));
     const fresh = validate(values);
     setErrors((current) => ({ ...current, [name]: fresh[name] }));
+  };
+
+  // A topic chip fills the subject; the visitor can still edit it
+  const pickTopic = (topic) => {
+    const next = { ...values, subject: topic };
+    setValues(next);
+    if (draftRef) draftRef.current = next;
+    if (errors.subject) setErrors((current) => ({ ...current, subject: undefined }));
   };
 
   const mailtoHref = () => {
@@ -318,7 +336,7 @@ export default function ContactForm({
   const sending = status === "sending";
 
   return (
-    <form noValidate onSubmit={handleSubmit} className="flex flex-col gap-6">
+    <form data-contact-form="" noValidate onSubmit={handleSubmit} className="flex flex-col gap-6">
       {inline ? null : (
       <header className="flex flex-col gap-3">
         <p className="type-note flex items-center gap-3 text-mute">
@@ -341,6 +359,7 @@ export default function ContactForm({
         <Field
           label="Name"
           name="name"
+          placeholder="Your name"
           autoComplete="name"
           value={values.name}
           onChange={update("name")}
@@ -352,6 +371,7 @@ export default function ContactForm({
         <Field
           label="Email"
           name="email"
+          placeholder="you@example.com"
           type="email"
           autoComplete="email"
           value={values.email}
@@ -363,9 +383,37 @@ export default function ContactForm({
         />
       </div>
 
+      <div role="group" aria-labelledby={`${uid}-topics`} className="flex flex-col gap-3">
+        <p id={`${uid}-topics`} className="type-ui font-medium text-ink">
+          What is it about?
+        </p>
+        <div className="flex flex-wrap gap-2">
+          {TOPICS.map((topic) => {
+            const selected = values.subject.trim() === topic;
+            return (
+              <button
+                key={topic}
+                type="button"
+                aria-pressed={selected}
+                onClick={() => pickTopic(topic)}
+                className={cn(
+                  "type-ui rounded-full border px-4 py-2 transition-colors duration-200",
+                  selected
+                    ? "border-accent bg-accent text-white"
+                    : "border-ink/15 bg-white text-graphite can-hover:border-accent can-hover:text-accent"
+                )}
+              >
+                {topic}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
       <Field
         label="Subject"
         name="subject"
+        placeholder="A short subject"
         value={values.subject}
         onChange={update("subject")}
         onBlur={blur("subject")}
@@ -377,6 +425,8 @@ export default function ContactForm({
       <Field
         label="Message"
         name="message"
+        placeholder="Tell me about your project, your timeline and anything else I should know."
+        hint={`${values.message.length} / ${LIMITS.message}`}
         multiline
         value={values.message}
         onChange={update("message")}
@@ -400,7 +450,7 @@ export default function ContactForm({
       {status === "failed" ? (
         <div
           role="alert"
-          className="flex flex-col gap-3 border border-accent/40 bg-accent-tint p-4"
+          className="flex flex-col gap-3 rounded-xl border border-accent/40 bg-accent-tint p-4"
         >
           <p className="type-ui text-ink">
             Your message could not be sent. Nothing was lost, so you can try
@@ -419,7 +469,7 @@ export default function ContactForm({
       {status === "unconfigured" ? (
         <div
           role="alert"
-          className="flex flex-col gap-3 border border-accent/40 bg-accent-tint p-4"
+          className="flex flex-col gap-3 rounded-xl border border-accent/40 bg-accent-tint p-4"
         >
           <p className="type-ui text-ink">
             This form is not connected to an email service yet, so your

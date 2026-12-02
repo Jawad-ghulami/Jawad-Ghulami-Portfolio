@@ -4,6 +4,7 @@ import "./globals.css";
 import { ContactProvider } from "@/components/layout/ContactModal";
 import Footer from "@/components/layout/Footer";
 import Navbar from "@/components/layout/Navbar";
+import ScrollToTopOnReload from "@/components/layout/ScrollToTopOnReload";
 import { site } from "@/data/site";
 
 const newsreader = Newsreader({
@@ -89,6 +90,7 @@ export const viewport = {
 const noScriptCss =
   "[data-reveal]{opacity:1!important;transform:none!important;filter:none!important}" +
   "[data-js-only]{display:none!important}" +
+  "[data-contact-form]{display:none!important}" +
   "[data-site-header]{background-color:#f8f4ec!important;border-color:#e3dcce!important}" +
   "[data-marquee-mask]{overflow:visible!important;-webkit-mask-image:none!important;mask-image:none!important}" +
   "[data-marquee-track]{width:100%!important;max-width:90rem!important;margin-inline:auto!important;transform:none!important;padding-inline:1.25rem!important}" +
@@ -106,6 +108,9 @@ export default function RootLayout({ children }) {
       className={`${newsreader.variable} ${geist.variable} ${geistMono.variable}`}
     >
       <body className="type-body min-h-dvh antialiased">
+        {/* Start at the top after a refresh (see ScrollToTopOnReload) */}
+        <script dangerouslySetInnerHTML={{ __html: '(function(){try{var n=performance.getEntriesByType("navigation")[0];if(n&&n.type==="reload"){history.scrollRestoration="manual";if(location.hash){history.replaceState(null,"",location.pathname+location.search)}var t=function(){window.scrollTo({top:0,left:0,behavior:"instant"})};t();window.addEventListener("load",t);setTimeout(t,50)}else{history.scrollRestoration="auto"}}catch(e){}})();' }} />
+        <ScrollToTopOnReload />
         <noscript>
           <style>{noScriptCss}</style>
         </noscript>

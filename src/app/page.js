@@ -2,6 +2,7 @@ import About from "@/components/sections/About";
 import Contact from "@/components/sections/Contact";
 import Credibility from "@/components/sections/Credibility";
 import Expertise from "@/components/sections/Expertise";
+import FAQ from "@/components/sections/FAQ";
 import Hero from "@/components/sections/Hero";
 import Projects from "@/components/sections/Projects";
 import Services from "@/components/sections/Services";
@@ -31,6 +32,7 @@ export default function Home() {
         <Credibility />
       </div>
 
+      <FAQ />
       <Contact />
     </main>
   );
