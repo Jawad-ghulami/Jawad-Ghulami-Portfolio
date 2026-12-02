@@ -89,6 +89,9 @@ export default function ProjectPlate({
   const hasDesktop = Boolean(desktop?.src);
   const hasMobile = Boolean(mobile?.src);
   const showPhone = hasMobile || !hasDesktop;
+  // A phone screenshot that already includes its device frame and
+  // transparent corners: shown as is, without our own border and clipping
+  const mockup = Boolean(mobile?.mockup);
   const hasLink = Boolean(project.url);
   const kind = project.visual ?? "apex";
   const accent = accents[kind] ?? accents.apex;
@@ -177,7 +180,12 @@ export default function ProjectPlate({
           <div className="relative">
             <div
               data-plate-frame=""
-              className="relative aspect-[16/10] overflow-hidden border-y border-ink/15 bg-white md:border"
+              style={{
+                aspectRatio: desktop?.width && desktop?.height
+                  ? `${desktop.width} / ${desktop.height}`
+                  : "16 / 10",
+              }}
+              className="relative overflow-hidden border-y border-ink/15 bg-white md:border"
             >
               <span
                 aria-hidden="true"
@@ -252,11 +260,25 @@ export default function ProjectPlate({
             {showPhone ? (
               <div
                 data-plate-phone=""
-                className="absolute right-[5%] -bottom-[7%] z-10 w-[26%] md:w-[22%]"
+                className={cn(
+                  "absolute right-[5%] -bottom-[7%] z-10",
+                  mockup ? "w-[19%] md:w-[15%]" : "w-[26%] md:w-[22%]"
+                )}
               >
                 <div
                   data-plate-phone-hover=""
-                  className="relative aspect-[780/1688] overflow-hidden border border-ink/20 bg-white shadow-[0_14px_30px_-12px_rgba(31,27,23,0.3)]"
+                  style={{
+                    aspectRatio:
+                      mobile?.width && mobile?.height
+                        ? `${mobile.width} / ${mobile.height}`
+                        : "780 / 1688",
+                  }}
+                  className={cn(
+                    "relative",
+                    mockup
+                      ? "drop-shadow-[0_14px_22px_rgba(31,27,23,0.3)]"
+                      : "overflow-hidden border border-ink/20 bg-white shadow-[0_14px_30px_-12px_rgba(31,27,23,0.3)]"
+                  )}
                 >
                   {hasMobile ? (
                     <Image
@@ -266,7 +288,10 @@ export default function ProjectPlate({
                       }
                       fill
                       sizes="(min-width: 810px) 20vw, 30vw"
-                      className="object-cover object-top"
+                      className={cn(
+                        "object-top",
+                        mockup ? "object-contain" : "object-cover"
+                      )}
                     />
                   ) : (
                     <div

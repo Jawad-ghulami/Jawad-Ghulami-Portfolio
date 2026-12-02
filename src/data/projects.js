@@ -28,6 +28,10 @@
  * then set, for example:
  *   desktop: { src: "/projects/apex-car-removal/desktop.webp",
  *              alt: "Describe what the screenshot shows" }
+ * Optional per image: width and height (the file's real pixel size) make
+ * the frame match the screenshot's proportions instead of the default
+ * 16:10 / 780:1688. mockup: true on the mobile image means the file
+ * already includes a phone frame with transparent corners.
  * Use local files in /public; remote images would need next.config changes.
  */
 
@@ -53,8 +57,19 @@ export const projects = [
     url: "", // add the live URL when you have it
     visual: "apex",
     image: {
-      desktop: { src: "", alt: "" },
-      mobile: { src: "", alt: "" },
+      desktop: {
+        src: "/image/desktop.webp",
+        alt: "Apex Car Removal home page: the headline “Any car. Any condition. Cash today.”, Get free quote and Call now buttons, and a photo of a tow truck carrying a car.",
+        width: 1337,
+        height: 615,
+      },
+      mobile: {
+        src: "/image/mobile.webp",
+        alt: "The same Apex Car Removal home page on a phone.",
+        width: 251,
+        height: 516,
+        mockup: true,
+      },
     },
   },
   {
