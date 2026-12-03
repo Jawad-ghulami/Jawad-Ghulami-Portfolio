@@ -11,30 +11,6 @@ import {
 } from "framer-motion";
 import { cn } from "@/lib/utils";
 
-/*
- * The exploded stack: three layers of a full-stack website (interface,
- * server, data) floating apart, with a dashed spine and a live dot for
- * deployment. It is an illustration; the code shown on the planes is
- * generic and describes no client's site.
- *
- * Visibility does not depend on JavaScript: the entrance is a CSS
- * animation (`stack-intro` in globals.css) that drives --stack-entrance.
- * If it never runs, --stack-entrance defaults to 1, the final state.
- * JavaScript only adds: scroll spread (--stack-scroll), the active-layer
- * highlight, and a subtle mouse tilt.
- *
- * Each transform has exactly one owner, so nothing conflicts:
- *   tilt wrapper   -> pointer rotateX / rotateY (mouse only)
- *   plane wrapper  -> translateY from CSS vars (entrance + scroll)
- *   lift wrapper   -> y + opacity for the active word (spring)
- *   plane face     -> static isometric transform, never animated
- *
- * All sizes inside the figure use container-query units (cqw), so the
- * composition scales with its box on every screen size.
- *
- * Props
- *   active  0 interface, 1 server, 2 data, 3 deployment
- */
 
 const GAP = 30; // % of plane height between plane centres at full spread
 const FACE_TRANSFORM = "perspective(1400px) rotateX(58deg) rotateZ(-32deg)";

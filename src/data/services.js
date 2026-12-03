@@ -8,10 +8,6 @@ import {
   Wrench,
 } from "lucide-react";
 
-/**
- * Services offered. Each `icon` is a lucide-react component.
- * Descriptions stay within the skills and projects you have confirmed.
- */
 
 export const services = [
   {

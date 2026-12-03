@@ -1,14 +1,7 @@
 import AnimatedText from "@/components/ui/AnimatedText";
 import { cn } from "@/lib/utils";
 
-/*
- * Section heading with an optional mono annotation and intro text.
- * Server component; only AnimatedText is a client component.
- *
- *   id     heading id, used by the section's aria-labelledby
- *   label  optional small accent annotation above the title
- *   as     heading level, "h2" by default
- */
+
 export default function SectionHeading({
   id,
   label,

@@ -1,15 +1,4 @@
-/*
- * Original placeholder compositions, shown until real screenshots exist.
- * They are abstract: no invented content, no logos, no copy.
- *
- *   kind    "apex" (business site with a quote form skeleton)
- *           "nail" (neutral stacked bands; no gallery or booking hints)
- *   format  "desktop" (16:10) | "phone" (780:1688)
- *
- * All sizes use container-query units (cqw), so each composition scales
- * with its box. The wrapper that renders this supplies role="img" and an
- * honest aria-label.
- */
+
 
 function ApexDesktop() {
   return (

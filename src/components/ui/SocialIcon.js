@@ -1,8 +1,4 @@
-/*
- * Small inline brand marks for LinkedIn and GitHub (lucide-react no longer
- * ships brand icons in recent versions, so these are drawn here).
- * Decorative: always aria-hidden, the text next to them names the link.
- */
+
 export default function SocialIcon({ name, className = "size-4" }) {
   if (name === "linkedin") {
     return (

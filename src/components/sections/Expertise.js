@@ -4,34 +4,13 @@ import ToolIcon from "@/components/ui/ToolIcon";
 import { expertise } from "@/data/skills";
 import { cn } from "@/lib/utils";
 
-/*
- * Expertise ("The stack"): a compact grid of technology chips, built from
- * data/skills.js. Server component; only RevealHeading and ScrollReveal are
- * client components.
- *
- * Layout: the first group (Frontend, my primary focus) is a full-width
- * panel with larger chips and a brand mark where one exists. The remaining
- * groups sit side by side below it in smaller chips. No logos are required:
- * a name without a mark simply renders as text.
- *
- * Accuracy: no bars, percentages, levels or years. Each group shows its
- * status from the data ("Primary focus", "Developing") as text, with a
- * small marker; meaning never rests on colour alone. The accent square
- * marks items flagged `usedInProjects`, with a legend and screen-reader
- * text. The wording does not mention a number of projects.
- *
- * Hover (hover-capable devices only): a chip lifts 2px, its border takes
- * the accent colour, and its mark takes the brand colour. Chips are not
- * links, so they have no focus states.
- */
-
 function Chip({ item, large }) {
   return (
     <li
       className={cn(
         "group inline-flex items-center gap-2.5 border bg-paper text-ink transition-[translate,border-color,background-color] duration-300 ease-out-expo",
         "border-rule can-hover:-translate-y-0.5 can-hover:border-accent/60 can-hover:bg-white",
-        large ? "type-ui h-11 px-4" : "type-note h-9 gap-2 px-3"
+        large ? "type-ui h-11 px-4" : "type-note h-9 gap-2 px-3",
       )}
     >
       <ToolIcon
@@ -42,10 +21,7 @@ function Chip({ item, large }) {
       <span>{item.name}</span>
       {item.usedInProjects ? (
         <>
-          <span
-            aria-hidden="true"
-            className="size-1.5 shrink-0 bg-accent"
-          />
+          <span aria-hidden="true" className="size-1.5 shrink-0 bg-accent" />
           <span className="sr-only">(used across my projects)</span>
         </>
       ) : null}
@@ -60,7 +36,10 @@ function Status({ status, primary }) {
     <p className="type-note flex items-center gap-2 text-mute">
       <span
         aria-hidden="true"
-        className={cn("size-1.5 rounded-full", primary ? "bg-accent" : "bg-sage")}
+        className={cn(
+          "size-1.5 rounded-full",
+          primary ? "bg-accent" : "bg-sage",
+        )}
       />
       {status}
     </p>
@@ -79,9 +58,13 @@ export default function Expertise() {
       <div className="container-page flex flex-col gap-10 md:gap-12">
         <div className="grid items-end gap-6 xl:grid-cols-12 xl:gap-x-8">
           <div className="min-w-0 xl:col-span-7">
-            <RevealHeading id="expertise-title" label="Technology" title="The stack">
-              Frontend is my primary focus. Backend and databases are areas I
-              am actively developing.
+            <RevealHeading
+              id="expertise-title"
+              label="Technology"
+              title="The stack"
+            >
+              Frontend is my primary focus. Backend and databases are areas I am
+              actively developing.
             </RevealHeading>
           </div>
 

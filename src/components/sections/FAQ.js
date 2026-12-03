@@ -5,24 +5,6 @@ import ScrollReveal from "@/components/ui/ScrollReveal";
 import { faqs } from "@/data/faq";
 import { site, whatsappHref } from "@/data/site";
 
-/*
- * FAQ (id="faq"): an accordion built on native <details>/<summary>.
- *
- * Why native: it works without JavaScript, the browser provides keyboard
- * support (Tab to a question, Enter or Space to open or close) and
- * announces expanded/collapsed state, and there is no client code to
- * fail. Opening plays a short fade-and-lift on the answer (globals.css,
- * "FAQ"), disabled by reduced motion. Closing is instant: <details> cannot
- * animate closing without JavaScript.
- *
- * Answers come from data/faq.js. Parts of an answer can be live links:
- * the contact form link opens the existing contact modal (ContactLink).
- *
- * Not in the navbar by design. Server component; ContactLink is the only
- * client piece, and the scroll reveal is the same progressive-enhancement
- * ScrollReveal used by the other sections (content visible by default).
- */
-
 const linkClass =
   "text-accent underline decoration-accent/40 underline-offset-4 transition-colors duration-200 can-hover:decoration-accent";
 
@@ -30,11 +12,7 @@ function AnswerPart({ part }) {
   if (typeof part === "string") return part;
 
   if (part.type === "contact") {
-    return (
-      <ContactLink className={linkClass}>
-        {part.text}
-      </ContactLink>
-    );
+    return <ContactLink className={linkClass}>{part.text}</ContactLink>;
   }
 
   if (part.type === "email") {

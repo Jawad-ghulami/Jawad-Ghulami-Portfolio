@@ -6,37 +6,6 @@ import Button from "@/components/ui/Button";
 import ProjectVisual from "@/components/ui/ProjectVisual";
 import { cn } from "@/lib/utils";
 
-/*
- * One project "plate". Even index: wide (image left). Odd index: narrow
- * (text left, image right). Below 1200px every plate stacks.
- *
- * Props
- *   project       an entry from data/projects.js
- *   index         position in the list being displayed (drives the layout
- *                 alternation)
- *   number        optional catalogue number shown on the plate; defaults to
- *                 index + 1. Pass the project's position in the full
- *                 project list so it keeps the same number on every page.
- *   headingLevel  "h2" | "h3" | "h4" for the project title; default "h3"
- *                 (homepage: h1 hero, h2 section, h3 project). On /projects
- *                 pass "h2". The "Scope" heading renders one level below.
- *
- * Reveal (progressive enhancement, see globals.css "Project plates"):
- * the plate is visible by default. After hydration this component marks it
- * data-plate-state="pending" only if it is below the fold, reduced motion
- * is off and IntersectionObserver works, then "visible" when it scrolls
- * into view. The observer is created BEFORE the pending state is applied;
- * if setup throws, the attribute is removed and everything stays visible.
- * All motion is CSS; Framer Motion is not used, and no hidden inline style
- * exists, so screenshots and placeholders stay visible with JavaScript
- * off, reduced motion on, or a failed observer.
- *
- * Links: when project.url is set, the "View live site" button is the only
- * link. The image is not interactive. A decorative "View site" chip
- * appears on hover and when the button has keyboard focus (CSS
- * :hover / :focus-within); it is aria-hidden. With an empty url, no link,
- * chip or button renders.
- */
 
 const sizesWide = "(min-width: 1200px) 66vw, 100vw";
 const sizesNarrow = "(min-width: 1200px) 48vw, 100vw";
@@ -45,10 +14,7 @@ const titleLevels = { h2: 2, h3: 3, h4: 4 };
 
 const itemStyle = (order) => ({ "--i": order });
 
-// Per-project accent, chosen from project.visual: terracotta for the business
-// site, sage for the nail artist site. Decorative only (bars, crop marks,
-// tag underlines, the chip); text colours stay ink or terracotta, because sage
-// is too light to read as text. Literal class strings for Tailwind.
+
 const accents = {
   apex: {
     bar: "bg-accent",

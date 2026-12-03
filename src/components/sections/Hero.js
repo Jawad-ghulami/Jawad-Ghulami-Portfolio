@@ -63,8 +63,8 @@ function RotatingWord({ words, active, reduce }) {
           reduce || state === "idle"
             ? { duration: 0 }
             : state === "active"
-              ? { duration: 0.6, ease: ease.outExpo, delay: 0.12 }
-              : { duration: 0.45, ease: ease.inOut };
+              ? { duration: 0.45, ease: ease.outExpo, delay: 0.08 }
+              : { duration: 0.35, ease: ease.inOut };
 
         return (
           <motion.span
@@ -106,8 +106,8 @@ function HeroGuides() {
               initial={{ scaleY: 0 }}
               animate={{ scaleY: 1 }}
               transition={{
-                duration: 0.8,
-                delay: index * 0.06,
+                duration: 0.6,
+                delay: index * 0.04,
                 ease: ease.inOut,
               }}
             />
@@ -138,7 +138,7 @@ export default function Hero() {
           setActive((value) => (value + 1) % focusWords.length);
         }
       },
-      isDesktop ? 2800 : 3200
+      isDesktop ? 2200 : 2500
     );
 
     return () => window.clearInterval(interval);
@@ -163,7 +163,7 @@ export default function Hero() {
             <Reveal
               as="span"
               immediate
-              delay={0.2}
+              delay={0.12}
               className="type-note flex flex-wrap items-center gap-x-3 gap-y-1"
             >
               <span aria-hidden="true" className="flex gap-0.5">
@@ -183,7 +183,8 @@ export default function Hero() {
               as="span"
               text="Websites, front to back."
               trigger="load"
-              delay={0.35}
+              delay={0.2}
+              duration={0.65}
               blur
               className="type-display-xl block text-ink"
             />
@@ -191,7 +192,7 @@ export default function Hero() {
 
           <Reveal
             immediate
-            delay={0.85}
+            delay={0.55}
             className="flex flex-wrap items-center gap-x-4 gap-y-3"
           >
             <p
@@ -228,7 +229,7 @@ export default function Hero() {
             </button>
           </Reveal>
 
-          <Reveal immediate delay={0.95}>
+          <Reveal immediate delay={0.62}>
             <p className="type-body-l max-w-[46ch] text-graphite">
               I build modern, responsive and user-friendly websites with React,
               Next.js and Tailwind CSS, and I am developing my backend
@@ -238,7 +239,7 @@ export default function Hero() {
 
           <Reveal
             immediate
-            delay={1.05}
+            delay={0.7}
             className="flex flex-wrap items-center gap-x-6 gap-y-5"
           >
             <div className="flex flex-wrap gap-3">

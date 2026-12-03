@@ -2,28 +2,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-/*
- * Rectangular button with a fill that wipes up and a label that rolls.
- * Pure CSS motion, so it needs no client JavaScript of its own.
- *
- * - With `href`: internal paths ("/projects", "/#contact") render through
- *   next/link; hash-only ("#work"), mailto and `external` links render a
- *   plain <a>. Without `href` it renders a <button>.
- * - `size`: "md" (52px, default) or "sm" (40px, used in the navbar).
- * - `icon`: true for the up-right arrow (external-style), "right" for a
- *   right arrow (navigation).
- * - `disabled` applies to <button> only; links have no disabled state,
- *   so it is not forwarded to anchors.
- * - Event handlers (onClick etc.) can only be passed from client
- *   components, because this is a server component by default.
- * - Hover effects use the explicit `can-hover` / `can-hover-group`
- *   variants from globals.css, so they only run on devices with a
- *   hover-capable, fine pointer. Keyboard focus (:focus-visible) always
- *   triggers the same wipe and roll.
- */
 
-// Variants: primary (accent), secondary (outline), onDark (accent on a dark
-// surface) and light (outline on a dark surface).
 const variants = {
   primary: {
     root: "border-accent bg-accent text-white",

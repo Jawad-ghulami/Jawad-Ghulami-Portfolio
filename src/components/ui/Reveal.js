@@ -4,16 +4,7 @@ import { motion } from "framer-motion";
 import { ease, viewportOnce } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
-/*
- * Reveal: a restrained scroll or load entrance for blocks.
- * Opacity uses the reported ~0.35s; the small lift uses a slower ease-out.
- * Use it sparingly, on key blocks only, not on every card.
- *
- * Hydration-safe: server and client render identical markup. Reduced
- * motion and no-JS are handled in globals.css via [data-reveal].
- *
- *   immediate  animate on mount instead of on scroll
- */
+
 export function Reveal({
   as = "div",
   children,

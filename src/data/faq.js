@@ -1,16 +1,4 @@
-/*
- * FAQ content. Edit the wording here; the FAQ section renders whatever is in
- * this list, in this order.
- *
- * Each answer is a list of parts so some words can be real links:
- *   "plain text"                       text
- *   { type: "contact", text: "..." }   opens the contact modal
- *   { type: "email", text: "..." }     mailto link to site.email
- *   { type: "whatsapp", text: "..." }  opens a WhatsApp chat in a new tab
- *
- * Only confirmed facts belong here: no prices, timelines, availability,
- * languages or time zones.
- */
+
 export const faqs = [
   {
     id: "website-types",

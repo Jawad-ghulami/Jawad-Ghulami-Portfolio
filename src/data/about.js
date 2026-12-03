@@ -1,28 +1,6 @@
-/**
- * Content for the About, Process and Credibility sections.
- * Everything here comes from facts you have confirmed. Do not add years or
- * months of experience, results, certifications or testimonials.
- */
-
-/** Projects with this role (see data/projects.js) count as independently built. */
 export const INDEPENDENT_ROLE = "Independently built";
 import Image from "next/image";
 
-/**
- * Your portrait for the About section.
- *
- * WHERE TO PUT IT: save your photo as
- *   public/images/jawad-portrait.jpg
- * (create the public/images folder if needed). That file is served at
- * /images/jawad-portrait.jpg, the path below. If you use a different file
- * name or format (for example .webp), change `src` to match.
- *
- * Best results: portrait orientation, about 3:4, at least 900 x 1200 px,
- * head and shoulders, face in the upper half.
- *
- * Until the file exists (or if `src` is ""), a "JG" monogram placeholder is
- * shown at the same size, so nothing breaks. See AboutPortrait.js.
- */
 export const portrait = {
   src: "/image/myPhoto.webp",
   alt: "Portrait of Jawad Ghulami",

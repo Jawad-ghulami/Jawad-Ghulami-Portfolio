@@ -1,21 +1,7 @@
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import { cn } from "@/lib/utils";
 
-/*
- * Section heading with a word-by-word reveal that starts VISIBLE.
- * Same look and API as SectionHeading, but the reveal is CSS-driven through
- * ScrollReveal (see globals.css "Scroll reveal"), so the heading is never
- * hidden if JavaScript fails.
- *
- * Server component. The heading text is plain words, so assistive
- * technology reads it normally.
- *
- *   id         heading id, used by the section's aria-labelledby
- *   label      optional small accent annotation above the title
- *   title      heading text
- *   as         heading level, "h2" by default
- *   children   optional intro text
- */
+
 export default function RevealHeading({
   id,
   title,

@@ -2,29 +2,6 @@
 
 import { useEffect, useRef } from "react";
 
-/*
- * ScrollReveal: progressive enhancement for scroll-triggered reveals.
- *
- * The wrapped content is VISIBLE by default. After hydration this marks
- * the element data-sr-state="pending" only if:
- *   - IntersectionObserver exists,
- *   - reduced motion is off,
- *   - the element is still below the fold.
- * The observer is created and configured BEFORE the pending state is
- * applied. If setup throws, the attribute is removed and the content stays
- * visible. When the element scrolls into view the state becomes "visible"
- * and CSS (globals.css, "Scroll reveal") plays the transitions.
- *
- * Children opt in with data-sr="fade" | "rule", or data-sr-word for heading
- * words. Delays come from the CSS variables --i and --w.
- *
- * Do not nest ScrollReveal elements. Use one wrapper per block so long
- * lists reveal as they are scrolled to.
- *
- * Without JavaScript, with reduced motion, or with a failed observer, no
- * pending state is ever applied, so nothing is hidden.
- */
-
 export default function ScrollReveal({
   as: Tag = "div",
   children,

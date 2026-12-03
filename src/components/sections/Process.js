@@ -3,23 +3,6 @@ import ScrollReveal from "@/components/ui/ScrollReveal";
 import { processSteps } from "@/data/about";
 import { cn } from "@/lib/utils";
 
-/*
- * Process: five steps in an ordered list.
- *   1200px and up: five columns along one horizontal line (the line draws
- *                  left to right, then the steps follow).
- *   below 1200px:  a vertical timeline, with a left rule and a node per
- *                  step. No line drawing; each step simply fades in as it
- *                  is scrolled to.
- *
- * Each step has its own ScrollReveal, so long vertical lists reveal as they
- * are scrolled to. The xl:[--i:n] classes only stagger on desktop, where all
- * five steps appear together. Node and numeral colour changes on hover use
- * can-hover-group, so they only run on hover-capable devices.
- *
- * Reveals use ScrollReveal (visible by default, safe if JS fails).
- */
-
-// Literal class strings so Tailwind can detect them
 const xlDelay = [
   "xl:[--i:1]",
   "xl:[--i:2]",

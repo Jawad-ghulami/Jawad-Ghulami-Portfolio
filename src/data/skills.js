@@ -1,16 +1,3 @@
-/**
- * Skills and tools.
- *
- * `marqueeItems` is the ticker vocabulary: the skills you listed, in a
- * deliberate order. Keep it honest: only list what you can stand behind.
- *
- * `expertise` feeds the Expertise section. `status` is shown under a
- * column title; `usedInProjects` marks technologies used across the
- * projects as a whole (currently JavaScript, React, Next.js and Tailwind
- * CSS). Only flag a technology that genuinely applies to your projects as
- * a group, and review the flags when you add a project.
- */
-
 export const marqueeItems = [
   "Frontend Development",
   "Backend Development",

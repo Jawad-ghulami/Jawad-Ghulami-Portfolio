@@ -5,28 +5,6 @@ import { Reveal } from "@/components/ui/Reveal";
 import { services } from "@/data/services";
 import { cn } from "@/lib/utils";
 
-/*
- * Services ("How I can help"): a heading composition on top and a grid of
- * service cards below. Server component; Reveal, RevealHeading and
- * ContactLink are the only client parts.
- *
- * Grid (xl, 12 columns): rows of 2, 3 and 2 cards for the seven services
- * in data/services.js. Below xl it is one column, then two columns from
- * 810px. If the number of services changes, update `spans` below (the
- * fallback is a single-column span of 4).
- *
- * Each card has a real action: "Discuss this" opens the contact modal with
- * the subject pre-filled ("Enquiry: <service>"). Without JavaScript the
- * link goes to the Contact section.
- *
- * Hover (hover-capable devices only; keyboard focus gets the same accent
- * line): the card lifts 4px, its border takes the accent colour, the icon
- * tile fills with the accent colour, an accent line draws along the
- * bottom edge, and the arrow moves. The lift uses the CSS `translate`
- * property, so it never conflicts with Reveal's entrance transform.
- */
-
-// Literal class strings so Tailwind can detect them. Index = card order.
 const spans = [
   "xl:col-span-6",
   "xl:col-span-6",
@@ -54,10 +32,7 @@ export default function Services() {
               titleClassName="type-display-l text-ink"
             />
           </div>
-          <Reveal
-            delay={0.2}
-            className="min-w-0 xl:col-span-4 xl:col-start-9"
-          >
+          <Reveal delay={0.2} className="min-w-0 xl:col-span-4 xl:col-start-9">
             <p className="type-body-l max-w-[40ch] text-graphite">
               From a single landing page to a website with forms, email and a
               database behind it.
@@ -78,7 +53,7 @@ export default function Services() {
                   "group relative flex min-w-0 flex-col gap-5 border border-rule bg-white p-6 transition-[translate,border-color,box-shadow] duration-500 ease-out-expo focus-within:border-accent/50 md:p-7",
                   "can-hover:-translate-y-1 can-hover:border-accent/50 can-hover:shadow-[0_18px_36px_-24px_rgba(31,27,23,0.35)]",
                   index === services.length - 1 && "md:max-xl:col-span-2",
-                  spans[index] ?? "xl:col-span-4"
+                  spans[index] ?? "xl:col-span-4",
                 )}
               >
                 <div className="flex items-start justify-between gap-4">

@@ -17,42 +17,7 @@ import { projects } from "@/data/projects";
 import { site } from "@/data/site";
 import { cn } from "@/lib/utils";
 
-/*
- * About: a bento grid. This file is a SERVER component: all text, lists and
- * markup are static HTML. The only client code is AboutStage (decides when
- * each card's entrance plays) and AboutPortrait (image with a placeholder
- * fallback). All motion is CSS, see globals.css, "About bento grid".
- *
- * Desktop (1200px+): 3 equal columns x 4 equal rows, hairline borders.
- *
- *            col 1            col 2                 col 3
- *   row 1  +-------------+------------------+------------------+
- *          |             | Ticker           | Statement        |
- *   row 2  |  Portrait   +------------------+------------------+
- *          |  rows 1-3   | Focus            | Working style    |
- *   row 3  |             | rows 2-3         +------------------+
- *          |             |                  | Projects         |
- *   row 4  +-------------+------------------+------------------+
- *          | Stacks      | Timeline, columns 2-3               |
- *          +-------------+-------------------------------------+
- *
- * Tablet (810-1199px): 2 columns. Portrait, then pairs in DOM order, with
- * the portrait and the timeline spanning both columns.
- * Mobile: 1 column in DOM order, with a vertical timeline.
- *
- * The DOM order below is therefore the mobile and tablet reading order;
- * at xl every card is placed explicitly.
- *
- * Content comes from data/about.js and data/projects.js. Nothing here is a
- * statistic: no years, counts, levels or percentages.
- */
-
-const labelClass =
-  "type-note uppercase tracking-[0.14em] text-mute";
-
-/* ------------------------------------------------------------------ */
-/* Laurel frame (decorative SVG), generated so the two branches match  */
-/* ------------------------------------------------------------------ */
+const labelClass = "type-note uppercase tracking-[0.14em] text-mute";
 
 const LAUREL_STATIONS = Array.from({ length: 7 }, (_, index) => {
   const degrees = 112 + index * 21;
@@ -144,7 +109,7 @@ function Card({ id, at, interactive = true, className, children, ...rest }) {
       className={cn(
         "relative min-w-0 border-r border-b border-rule",
         interactive && "about-card",
-        className
+        className,
       )}
       {...rest}
     >
@@ -228,10 +193,7 @@ export default function About() {
             interactive={false}
             className="aspect-[4/5] bg-ink/[0.04] md:col-span-2 md:aspect-[4/3] xl:col-span-1 xl:col-start-1 xl:row-span-3 xl:row-start-1 xl:aspect-auto"
           >
-            <div
-              data-about-frame
-              className="absolute inset-0 overflow-hidden"
-            >
+            <div data-about-frame className="absolute inset-0 overflow-hidden">
               <div data-about-settle className="absolute inset-0">
                 <AboutPortrait
                   src={portrait.src}
@@ -255,9 +217,7 @@ export default function About() {
           >
             <div className="flex flex-col gap-3">
               <p className={labelClass}>Introduction</p>
-              <h3
-                className="font-display text-[clamp(1.25rem,1rem+0.9vw,1.625rem)] leading-[1.18] font-light tracking-[-0.015em] text-ink [font-optical-sizing:auto]"
-              >
+              <h3 className="font-display text-[clamp(1.25rem,1rem+0.9vw,1.625rem)] leading-[1.18] font-light tracking-[-0.015em] text-ink [font-optical-sizing:auto]">
                 {about.statement}
               </h3>
             </div>
@@ -303,9 +263,7 @@ export default function About() {
 
             <div className="flex flex-col gap-3">
               <h3 className="type-heading text-ink">{focusCard.title}</h3>
-              <p className="type-body text-graphite">
-                {focusCard.description}
-              </p>
+              <p className="type-body text-graphite">{focusCard.description}</p>
             </div>
           </Card>
 
@@ -330,7 +288,7 @@ export default function About() {
                   data-about-chip={index}
                   className={cn(
                     "about-chip type-note absolute inline-flex items-center gap-1.5 rounded-full px-3 py-1 whitespace-nowrap",
-                    index === 0 ? "bg-accent text-white" : "bg-sage text-ink"
+                    index === 0 ? "bg-accent text-white" : "bg-sage text-ink",
                   )}
                 >
                   <MousePointer2 className="size-3" strokeWidth={2} />
@@ -399,7 +357,10 @@ export default function About() {
                 How I work
               </h3>
 
-              <ol role="list" className="mt-6 flex flex-col xl:grid xl:grid-cols-5">
+              <ol
+                role="list"
+                className="mt-6 flex flex-col xl:grid xl:grid-cols-5"
+              >
                 {processSteps.map((step, index) => {
                   const last = index === processSteps.length - 1;
                   return (

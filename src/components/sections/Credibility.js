@@ -17,26 +17,6 @@ import { projects } from "@/data/projects";
 import { site } from "@/data/site";
 import { cn } from "@/lib/utils";
 
-/*
- * Credibility ("Principles and evidence"): four working principles as
- * cards, then an evidence panel built only from data that already exists
- * in the project:
- *   - one row per project in data/projects.js (title, type, technologies),
- *     with a "Visit site" link only when that project has a url;
- *   - a link to /projects;
- *   - the GitHub profile, only if site.links.github is set;
- *   - the technologies this portfolio is built with.
- * Anything not configured is omitted: no placeholder or broken links.
- * No testimonials, ratings, statistics, certifications or affiliations.
- *
- * Headings: h2 (section), h3 for each principle and each evidence card.
- * Reveals use ScrollReveal (visible by default, safe if JS fails). Hover
- * effects (hover-capable devices only) use the CSS `translate` property,
- * so they never conflict with the reveal's transform.
- */
-
-// Icon and tile colours per principle id. Literal class strings so Tailwind
-// can detect them. Unknown ids fall back to the last entry.
 const principleStyle = {
   responsive: { icon: MonitorSmartphone, tile: "bg-accent-tint text-accent" },
   accessible: { icon: Accessibility, tile: "bg-sage-tint text-sage-deep" },
@@ -107,7 +87,7 @@ export default function Credibility() {
                         aria-hidden="true"
                         className={cn(
                           "grid size-11 place-items-center rounded-[2px]",
-                          tile
+                          tile,
                         )}
                       >
                         <Icon className="size-5" strokeWidth={1.5} />
@@ -141,16 +121,17 @@ export default function Credibility() {
         {/* Evidence */}
         <div className="grid gap-8 xl:grid-cols-12 xl:gap-x-8">
           <ScrollReveal className="min-w-0 xl:col-span-3">
-            <div data-sr="fade" style={{ "--i": 0 }} className="xl:sticky xl:top-28">
+            <div
+              data-sr="fade"
+              style={{ "--i": 0 }}
+              className="xl:sticky xl:top-28"
+            >
               <h3 className="type-heading text-ink">Evidence</h3>
               <p className="type-body mt-3 max-w-[34ch] text-graphite">
                 Real projects, real code and the technology behind this
                 portfolio.
               </p>
-              <span
-                aria-hidden="true"
-                className="mt-5 flex gap-1"
-              >
+              <span aria-hidden="true" className="mt-5 flex gap-1">
                 <span className="h-[3px] w-8 bg-accent" />
                 <span className="h-[3px] w-4 bg-sage" />
               </span>
@@ -178,7 +159,7 @@ export default function Credibility() {
                             aria-hidden="true"
                             className={cn(
                               "mt-2 size-1.5 shrink-0",
-                              projectDot[project.visual] ?? "bg-ink/30"
+                              projectDot[project.visual] ?? "bg-ink/30",
                             )}
                           />
                           <div className="flex min-w-0 flex-col gap-1">
@@ -201,14 +182,23 @@ export default function Credibility() {
                             className={cn(linkClass, "shrink-0")}
                           >
                             Visit {project.title}
-                            <ArrowUpRight aria-hidden="true" className="size-4" />
-                            <span className="sr-only"> (opens in a new tab)</span>
+                            <ArrowUpRight
+                              aria-hidden="true"
+                              className="size-4"
+                            />
+                            <span className="sr-only">
+                              {" "}
+                              (opens in a new tab)
+                            </span>
                           </a>
                         ) : null}
                       </li>
                     ))}
                   </ul>
-                  <Link href="/projects" className={cn(linkClass, "self-start")}>
+                  <Link
+                    href="/projects"
+                    className={cn(linkClass, "self-start")}
+                  >
                     View all projects
                     <ArrowRight aria-hidden="true" className="size-4" />
                   </Link>

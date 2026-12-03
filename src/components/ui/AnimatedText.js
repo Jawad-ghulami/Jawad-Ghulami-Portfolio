@@ -3,25 +3,7 @@
 import { motion } from "framer-motion";
 import { ease, viewportOnce } from "@/lib/motion";
 
-/*
- * Word-by-word masked reveal.
- *
- * - Accessible: the full text is exposed once through an sr-only span;
- *   the animated words are aria-hidden.
- * - No layout shift: each word sits in an overflow-hidden mask that
- *   reserves its final space before animating.
- * - Hydration-safe: server and client render identical markup. Reduced
- *   motion and no-JS are handled in globals.css via [data-reveal], which
- *   forces the final visible state.
- *
- * Props
- *   text     string to animate
- *   as       "h1" | "h2" | "h3" | "p" | "span" | "div"
- *   trigger  "load" (on mount) | "view" (when scrolled into view, once)
- *   delay    seconds before the first word starts
- *   stagger  seconds between words
- *   blur     adds a ~2.5px blur-in; keep off for mobile and for body copy
- */
+
 export default function AnimatedText({
   text,
   as = "span",

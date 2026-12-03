@@ -10,38 +10,6 @@ import {
 import { Pause, Play } from "lucide-react";
 import { marqueeItems } from "@/data/skills";
 
-/*
- * Skills ticker.
- *
- * Loop: two identical copies sit side by side; the track moves left by
- * exactly one copy's width and wraps, so there is no jump. Each item ends
- * with its own separator and trailing gap, so the copy width includes the
- * seam. One copy must be wider than the viewport (12 large words are).
- *
- * Speed: ~60px/s desktop, ~40px/s mobile, linear. A speed factor eases
- * toward 0 while paused or hovered (about 0.6s) and back to 1, instead of
- * stopping abruptly.
- *
- * Pausing: mouse hover (extra only) and a real pause/resume button for
- * keyboard and touch users.
- *
- * Performance: transform only, one motion value, no React re-renders while
- * running; frames are skipped while the band is off screen, and a long gap
- * (hidden tab) is capped so the track never jumps.
- *
- * Reduced motion and accessibility:
- *  - the animation never starts, and CSS (motion-reduce:) hides the second
- *    copy and wraps the first into a static block. No markup depends on
- *    JavaScript, so there is no hydration mismatch;
- *  - the first copy is a real list; the duplicate is aria-hidden.
- *
- * Without JavaScript: the data-marquee-* attributes below are the hooks
- * for the <noscript> styles in layout.js, which remove the clipping and
- * edge mask, wrap the first list into rows so all skills are visible, and
- * hide the duplicate. They are fixed strings, so server and client markup
- * stay identical.
- */
-
 const DESKTOP_SPEED = 60; // px per second
 const MOBILE_SPEED = 40;
 const MAX_DELTA = 100; // ms, caps frame gaps
@@ -124,7 +92,7 @@ export default function SkillsMarquee() {
       ([entry]) => {
         inViewRef.current = entry.isIntersecting;
       },
-      { threshold: 0 }
+      { threshold: 0 },
     );
     observer.observe(root);
     return () => observer.disconnect();
@@ -140,15 +108,14 @@ export default function SkillsMarquee() {
       factorRef.current +=
         (target - factorRef.current) * (1 - Math.exp(-step / EASE_MS));
 
-      const speed =
-        window.innerWidth >= 810 ? DESKTOP_SPEED : MOBILE_SPEED;
+      const speed = window.innerWidth >= 810 ? DESKTOP_SPEED : MOBILE_SPEED;
       positionRef.current =
         (positionRef.current + (speed * factorRef.current * step) / 1000) %
         width;
 
       x.set(-positionRef.current);
     },
-    [x]
+    [x],
   );
 
   useAnimationFrame(tick);
