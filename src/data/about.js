@@ -6,6 +6,7 @@
 
 /** Projects with this role (see data/projects.js) count as independently built. */
 export const INDEPENDENT_ROLE = "Independently built";
+import Image from "next/image";
 
 /**
  * Your portrait for the About section.
@@ -23,7 +24,7 @@ export const INDEPENDENT_ROLE = "Independently built";
  * shown at the same size, so nothing breaks. See AboutPortrait.js.
  */
 export const portrait = {
-  src: "/images/jawad-portrait.jpg",
+  src: "/image/myPhoto.webp",
   alt: "Portrait of Jawad Ghulami",
 };
 
@@ -86,8 +87,7 @@ export const processSteps = [
   {
     id: "discovery",
     title: "Discovery",
-    description:
-      "Understand the business, audience, goals and requirements.",
+    description: "Understand the business, audience, goals and requirements.",
   },
   {
     id: "planning",
@@ -137,8 +137,7 @@ export const principles = [
   {
     id: "communication",
     title: "Clear communication",
-    description:
-      "Plain language and clear expectations throughout a project.",
+    description: "Plain language and clear expectations throughout a project.",
   },
 ];
 
