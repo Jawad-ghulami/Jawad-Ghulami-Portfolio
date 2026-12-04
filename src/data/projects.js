@@ -1,4 +1,4 @@
-
+import Image from "next/image";
 export const projects = [
   {
     slug: "apex-car-removal",
@@ -28,10 +28,41 @@ export const projects = [
         height: 615,
       },
       mobile: {
-        src: "/image/mobile.webp",
+        src: "/image/Mobile.webp",
         alt: "The same Apex Car Removal home page on a phone.",
         width: 251,
         height: 516,
+        mockup: true,
+      },
+    },
+  },
+  {
+    slug: "previous-portfolio",
+    title: "Previous Portfolio",
+    kind: "Personal project",
+    location: "",
+    // Different from INDEPENDENT_ROLE on purpose: the About card lists only
+    // the two website projects, while this appears in Selected work.
+    role: "Personal project",
+    featured: true,
+    description:
+      "My previous personal portfolio website, built with React and Tailwind CSS. It is responsive, and its contact form sends email through Formspree.",
+    scope: ["Responsive layout", "Contact form with email through Formspree"],
+    tags: ["React", "Tailwind CSS", "Formspree"],
+    url: "https://jawad-ghulami-portfolio.vercel.app",
+    visual: "portfolio",
+    image: {
+      desktop: {
+        src: "/image/portifolioDesktop.webp",
+        alt: "Previous portfolio home page: the greeting “Hi, I’m Jawad Ghulami”, a short web developer introduction, My Work and Contact Me buttons, and a photo of Jawad.",
+        width: 1324,
+        height: 618,
+      },
+      mobile: {
+        src: "/image/portifolioMobile.webp",
+        alt: "The same previous portfolio home page on a phone.",
+        width: 248,
+        height: 519,
         mockup: true,
       },
     },
@@ -42,6 +73,7 @@ export const projects = [
     kind: "Website project",
     location: "",
     role: "Independently built",
+    status: "Coming soon", // optional label; remove this line once it is live
     featured: true,
     description:
       "A website I built for a nail artist, using the same main technology stack as the Apex Car Removal project.",

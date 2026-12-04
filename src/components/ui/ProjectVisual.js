@@ -1,4 +1,16 @@
-
+/*
+ * Original placeholder compositions, shown until real screenshots exist.
+ * They are abstract: no invented content, no logos, no copy.
+ *
+ *   kind    "apex" (business site with a quote form skeleton)
+ *           "portfolio" (headline bars over a row of cards)
+ *           "nail" (neutral stacked bands; no gallery or booking hints)
+ *   format  "desktop" (16:10) | "phone" (780:1688)
+ *
+ * All sizes use container-query units (cqw), so each composition scales
+ * with its box. The wrapper that renders this supplies role="img" and an
+ * honest aria-label.
+ */
 
 function ApexDesktop() {
   return (
@@ -67,6 +79,49 @@ function ApexPhone() {
   );
 }
 
+function PortfolioDesktop() {
+  return (
+    <div className="relative h-full w-full overflow-hidden bg-paper [container-type:inline-size]">
+      <div className="absolute inset-x-0 top-0 flex h-[11%] items-center justify-between border-b border-ink/10 px-[4cqw]">
+        <span className="h-[2.2cqw] w-[9cqw] bg-ink" />
+        <span className="flex gap-[2.4cqw]">
+          <span className="h-[0.7cqw] w-[5cqw] bg-ink/25" />
+          <span className="h-[0.7cqw] w-[5cqw] bg-ink/25" />
+        </span>
+      </div>
+      <div className="absolute top-[24%] left-[4cqw] flex w-[56cqw] flex-col gap-[1.6cqw]">
+        <span className="h-[5.4cqw] bg-ink" />
+        <span className="h-[5.4cqw] w-[64%] bg-ink" />
+        <span className="mt-[1.6cqw] h-[0.9cqw] w-[60%] bg-ink/20" />
+      </div>
+      <div className="absolute right-[4cqw] bottom-[8%] left-[4cqw] flex gap-[2cqw]">
+        <span className="h-[12cqw] flex-1 border border-ink/15 bg-white" />
+        <span className="h-[12cqw] flex-1 border border-ink/15 bg-sand-tint" />
+        <span className="h-[12cqw] flex-1 border border-ink/15 bg-white" />
+      </div>
+    </div>
+  );
+}
+
+function PortfolioPhone() {
+  return (
+    <div className="relative flex h-full w-full flex-col overflow-hidden bg-paper [container-type:inline-size]">
+      <div className="flex h-[7%] shrink-0 items-center justify-between border-b border-ink/10 px-[8cqw]">
+        <span className="h-[4.4cqw] w-[20cqw] bg-ink" />
+        <span className="h-[1.6cqw] w-[10cqw] bg-ink/30" />
+      </div>
+      <div className="flex flex-col gap-[3.5cqw] px-[8cqw] pt-[12cqw]">
+        <span className="h-[10cqw] bg-ink" />
+        <span className="h-[10cqw] w-[66%] bg-ink" />
+        <span className="mt-[2cqw] h-[2cqw] w-[80%] bg-ink/20" />
+      </div>
+      <div className="mx-[8cqw] mt-[14cqw] flex flex-col gap-[4cqw]">
+        <span className="h-[26cqw] border border-ink/15 bg-white" />
+        <span className="h-[26cqw] border border-ink/15 bg-sand-tint" />
+      </div>
+    </div>
+  );
+}
 function NailDesktop() {
   return (
     <div className="flex h-full w-full flex-col overflow-hidden [container-type:inline-size]">
@@ -111,6 +166,7 @@ function NailPhone() {
 }
 
 const visuals = {
+  portfolio: { desktop: PortfolioDesktop, phone: PortfolioPhone },
   apex: { desktop: ApexDesktop, phone: ApexPhone },
   nail: { desktop: NailDesktop, phone: NailPhone },
 };

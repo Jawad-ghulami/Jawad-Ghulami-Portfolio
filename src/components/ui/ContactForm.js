@@ -6,6 +6,39 @@ import Button from "@/components/ui/Button";
 import { site, whatsappHref } from "@/data/site";
 import { cn } from "@/lib/utils";
 
+/*
+ * Contact form (used inside the contact modal).
+ *
+ * Fields: name, email, subject, message. All are required, validated in
+ * the browser on submit (and again on blur once a field has been touched).
+ * Each error is shown under its field, linked with aria-describedby, and
+ * focus moves to the first invalid field.
+ *
+ * Sending
+ *   POSTs JSON { name, email, subject, message } to site.contactEndpoint
+ *   (data/site.js, set through NEXT_PUBLIC_CONTACT_ENDPOINT). There is no
+ *   backend in this project yet, so while the endpoint is empty the form
+ *   NEVER reports success: it says nothing was sent and offers a
+ *   pre-filled email to the address in data/site.js instead.
+ *
+ * States: idle, sending, sent, failed (the server or network failed) and
+ * unconfigured (no endpoint). Sent replaces the form with a confirmation;
+ * the failure states keep what the visitor typed.
+ *
+ * Props
+ *   draftRef   ref whose .current is { name, email, subject, message }.
+ *              The form reads its starting values from it and keeps it in
+ *              sync, so a draft survives closing the modal.
+ *   onSent     called once after a successful send
+ *   onClose    closes the modal
+ *   titleId    id for the form heading (the dialog's aria-labelledby)
+ *   variant    "modal" (default) shows its own heading; "inline" is used
+ *              inside the Contact section, which already has a heading,
+ *              so the form shows no heading and no Close button.
+ *
+ * WhatsApp: "Chat on WhatsApp" is a plain link that opens a chat with the
+ * number in data/site.js. It does not send or pre-fill anything.
+ */
 
 const LIMITS = { name: 100, email: 254, subject: 150, message: 2000 };
 const TOPICS = [
@@ -63,7 +96,7 @@ function Field({
     undefined;
 
   const control = cn(
-    "type-body w-full rounded-xl border bg-stone/60 px-4 text-ink transition-[border-color,box-shadow,background-color] duration-200 placeholder:text-soft",
+    "type-body w-full rounded-xl border bg-stone/60 px-4 text-ink transition-[border-color,box-shadow,background-color] duration-200 placeholder:text-mute",
     "focus:border-accent focus:bg-white focus:shadow-[0_0_0_4px_rgba(29,107,102,0.14)]",
     error
       ? "border-accent bg-white"
