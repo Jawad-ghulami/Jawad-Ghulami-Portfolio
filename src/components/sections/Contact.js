@@ -4,14 +4,20 @@ import { Reveal } from "@/components/ui/Reveal";
 import SocialIcon from "@/components/ui/SocialIcon";
 import { site, whatsappHref } from "@/data/site";
 
-function Row({
-  icon,
-  label,
-  detail,
-  href,
-  external = false,
-  download = false,
-}) {
+/*
+ * Contact (id="contact"): a light section with the contact form built in,
+ * next to the direct ways to reach me. The "Contact" buttons elsewhere on
+ * the site open the same form in a modal; this section is where they land
+ * without JavaScript. The form is the one ContactForm component, so there
+ * is a single set of fields, validation and sending logic.
+ *
+ * Only configured links render: LinkedIn and the résumé appear once their
+ * URLs are set in data/site.js. The footer is a separate component
+ * (components/layout/Footer.js).
+ * Server component; Reveal and ContactForm are client components.
+ */
+
+function Row({ icon, label, detail, href, external = false, download = false }) {
   return (
     <li>
       <a
@@ -27,9 +33,7 @@ function Row({
           <span className="type-note text-mute">{label}</span>
           <span className="type-body-l min-w-0 break-words">{detail}</span>
         </span>
-        {external ? (
-          <span className="sr-only"> (opens in a new tab)</span>
-        ) : null}
+        {external ? <span className="sr-only"> (opens in a new tab)</span> : null}
       </a>
     </li>
   );
@@ -66,37 +70,19 @@ export default function Contact() {
 
             <ul>
               <Row
-                icon={
-                  <Mail
-                    aria-hidden="true"
-                    className="size-4"
-                    strokeWidth={1.5}
-                  />
-                }
+                icon={<Mail aria-hidden="true" className="size-4" strokeWidth={1.5} />}
                 label="Email"
                 detail={site.email}
                 href={`mailto:${site.email}`}
               />
               <Row
-                icon={
-                  <Phone
-                    aria-hidden="true"
-                    className="size-4"
-                    strokeWidth={1.5}
-                  />
-                }
+                icon={<Phone aria-hidden="true" className="size-4" strokeWidth={1.5} />}
                 label="Phone"
                 detail={site.phoneDisplay}
                 href={`tel:${site.phone}`}
               />
               <Row
-                icon={
-                  <MessageCircle
-                    aria-hidden="true"
-                    className="size-4"
-                    strokeWidth={1.5}
-                  />
-                }
+                icon={<MessageCircle aria-hidden="true" className="size-4" strokeWidth={1.5} />}
                 label="WhatsApp"
                 detail="Chat on WhatsApp"
                 href={whatsappHref()}
@@ -115,20 +101,14 @@ export default function Contact() {
                 <Row
                   icon={<SocialIcon name="github" />}
                   label="GitHub"
-                  detail="github.com/jawad283"
+                  detail="github.com/Jawad-ghulami"
                   href={site.links.github}
                   external
                 />
               ) : null}
               {site.links.resume ? (
                 <Row
-                  icon={
-                    <Download
-                      aria-hidden="true"
-                      className="size-4"
-                      strokeWidth={1.5}
-                    />
-                  }
+                  icon={<Download aria-hidden="true" className="size-4" strokeWidth={1.5} />}
                   label="Résumé"
                   detail="Download résumé"
                   href={site.links.resume}
@@ -157,12 +137,12 @@ export default function Contact() {
             </div>
             <div className="p-6 sm:p-9">
               <ContactForm variant="inline" />
-              <noscript>
-                <p className="type-body text-graphite">
-                  The message form needs JavaScript. Please use the email, phone
-                  or WhatsApp links instead.
-                </p>
-              </noscript>
+            <noscript>
+              <p className="type-body text-graphite">
+                The message form needs JavaScript. Please use the email, phone
+                or WhatsApp links instead.
+              </p>
+            </noscript>
             </div>
           </div>
         </Reveal>

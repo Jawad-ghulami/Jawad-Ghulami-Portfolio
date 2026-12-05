@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import emailjs from "@emailjs/browser";
 import { Check, Loader2, Mail, MessageCircle, Phone } from "lucide-react";
 import Button from "@/components/ui/Button";
 import { site, whatsappHref } from "@/data/site";
@@ -15,15 +16,22 @@ import { cn } from "@/lib/utils";
  * focus moves to the first invalid field.
  *
  * Sending
- *   POSTs JSON { name, email, subject, message } to site.contactEndpoint
- *   (data/site.js, set through NEXT_PUBLIC_CONTACT_ENDPOINT). There is no
- *   backend in this project yet, so while the endpoint is empty the form
- *   NEVER reports success: it says nothing was sent and offers a
- *   pre-filled email to the address in data/site.js instead.
+ *   Uses the official EmailJS browser SDK (@emailjs/browser), straight from
+ *   the browser, with no API route. The template receives exactly
+ *   { name, email, subject, message }, trimmed. The service ID, template ID
+ *   and public key come from .env.local:
+ *     NEXT_PUBLIC_EMAILJS_SERVICE_ID
+ *     NEXT_PUBLIC_EMAILJS_TEMPLATE_ID
+ *     NEXT_PUBLIC_EMAILJS_PUBLIC_KEY
+ *   (the public key is designed to be public; no private key is used).
+ *   Success is shown only when EmailJS resolves with status 200. If any of
+ *   the three variables is missing the form NEVER reports success: it says
+ *   nothing was sent and offers a pre-filled email instead.
  *
- * States: idle, sending, sent, failed (the server or network failed) and
- * unconfigured (no endpoint). Sent replaces the form with a confirmation;
- * the failure states keep what the visitor typed.
+ * States: idle, sending, sent, failed (EmailJS or the network failed) and
+ * unconfigured (a variable is missing). Sent replaces the form with a
+ * confirmation; the failure states keep what the visitor typed so they can
+ * retry.
  *
  * Props
  *   draftRef   ref whose .current is { name, email, subject, message }.
@@ -47,6 +55,7 @@ const TOPICS = [
   "Job opportunity",
   "Something else",
 ];
+const SEND_TIMEOUT_MS = 15000;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 function validate(values) {
@@ -173,16 +182,15 @@ export default function ContactForm({
     subject: useRef(null),
     message: useRef(null),
   };
-  const abortRef = useRef(null);
   const doneRef = useRef(null);
   const mountedRef = useRef(true);
 
-  // Cancel a request that is still running if the form goes away
+  // Remember whether the form is still on screen, so a late EmailJS reply
+  // never updates a form that has gone away
   useEffect(() => {
     mountedRef.current = true;
     return () => {
       mountedRef.current = false;
-      abortRef.current?.abort();
     };
   }, []);
 
@@ -245,39 +253,61 @@ export default function ContactForm({
       return;
     }
 
-    if (!site.contactEndpoint) {
+    // NEXT_PUBLIC_ variables must be read as exact property names so Next.js
+    // can inline them into the browser bundle
+    const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
+    const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
+    const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
+
+    if (!serviceId || !templateId || !publicKey) {
       setStatus("unconfigured");
       return;
     }
 
-    const controller = new AbortController();
-    abortRef.current = controller;
-    const timeout = window.setTimeout(() => controller.abort(), 15000);
     setStatus("sending");
 
+    const sent = {
+      name: values.name.trim(),
+      email: values.email.trim(),
+      subject: values.subject.trim(),
+      message: values.message.trim(),
+    };
+    let timer;
+
     try {
-      const response = await fetch(site.contactEndpoint, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          name: values.name.trim(),
-          email: values.email.trim(),
-          subject: values.subject.trim(),
-          message: values.message.trim(),
-        }),
-        signal: controller.signal,
+      // EmailJS cannot be cancelled, so a timeout stops the wait instead
+      const timeout = new Promise((_, reject) => {
+        timer = window.setTimeout(
+          () => reject(new Error("EmailJS request timed out")),
+          SEND_TIMEOUT_MS
+        );
       });
 
-      if (!response.ok) throw new Error(`Request failed: ${response.status}`);
+      const response = await Promise.race([
+        emailjs.send(
+          serviceId,
+          templateId,
+          {
+            name: sent.name,
+            email: sent.email,
+            subject: sent.subject,
+            message: sent.message,
+          },
+          { publicKey }
+        ),
+        timeout,
+      ]);
+
+      // Only an explicit 200 from EmailJS counts as sent
+      if (response?.status !== 200) {
+        throw new Error(`EmailJS returned status ${response?.status}`);
+      }
 
       if (!mountedRef.current) {
         onSent?.();
         return;
       }
-      setSentTo({ name: values.name.trim(), email: values.email.trim() });
+      setSentTo({ name: sent.name, email: sent.email });
       setStatus("sent");
       const empty = { name: "", email: "", subject: "", message: "" };
       setValues(empty);
@@ -285,11 +315,11 @@ export default function ContactForm({
       setErrors({});
       onSent?.();
     } catch (error) {
-      // An abort caused by the form closing must not update a dead form
+      // The typed values stay in the form so the visitor can retry
       if (!mountedRef.current) return;
       setStatus("failed");
     } finally {
-      window.clearTimeout(timeout);
+      window.clearTimeout(timer);
     }
   }
 
@@ -472,8 +502,8 @@ export default function ContactForm({
           className="flex flex-col gap-3 rounded-xl border border-accent/40 bg-accent-tint p-4"
         >
           <p className="type-ui text-ink">
-            This form is not connected to an email service yet, so your
-            message was not sent.
+            The email service is not set up on this site yet, so your message
+            was not sent.
           </p>
           <a
             href={mailtoHref()}
