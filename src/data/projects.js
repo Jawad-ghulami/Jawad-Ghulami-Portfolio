@@ -28,7 +28,7 @@ export const projects = [
         height: 615,
       },
       mobile: {
-        src: "/image/Mobile.webp",
+        src: "/image/mobile.webp",
         alt: "The same Apex Car Removal home page on a phone.",
         width: 251,
         height: 516,
